@@ -4,7 +4,7 @@
   //
   // This method will stop the CPB process and kill related workers
 
-If (False:C215)
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 27.05.19, 09:14:58
@@ -16,17 +16,18 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($animationWorkerName_t;$instanceName_T)
+var $animationWorkerName_t; $instanceName_T : Text
+var $process_l : Integer
 
-$instanceName_T:=This:C1470.cpb.bar.pictureFormObjName
+$instanceName_T:=This.cpb.bar.pictureFormObjName
 
 $animationWorkerName_t:="AJUI_CPBanimate"+$instanceName_T
 
 
-AJUI_StorageHandler ($instanceName_T;False:C215)
+AJUI_StorageHandler ($instanceName_T;False)
 
-$process_l:=Process number:C372($animationWorkerName_t)
-RESUME PROCESS:C320($process_l)
-KILL WORKER:C1390($animationWorkerName_t)
+$process_l:=Process number($animationWorkerName_t)
+RESUME PROCESS($process_l)
+KILL WORKER($animationWorkerName_t)
 
 

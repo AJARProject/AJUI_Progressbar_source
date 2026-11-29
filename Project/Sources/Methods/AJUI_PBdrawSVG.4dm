@@ -5,7 +5,9 @@
 //
 // This method will generata the SVG and after that will update the form picture object
 
-If (False:C215)
+#DECLARE($param1 : Object)
+
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Maurice Inzirillo
 	// Date and time: 23.05.19, 09:22:33
@@ -18,17 +20,18 @@ If (False:C215)
 End if 
 
 
-C_OBJECT:C1216($1;$instance_obj)
-C_LONGINT:C283($barStart_l;$winTargetRef_l;$fontsize_l)
-C_PICTURE:C286($pict)
-C_BOOLEAN:C305($displayPercent_b;$barbershop_b)
-C_REAL:C285($percent_r;$offset_r)
-C_TEXT:C284($pictObjectNamet_t;$title_t)
-C_TEXT:C284($fontStyle_t;$fontName_t;$textPosition_t;$fontColor_t)
+var $instance_obj; $resultSVG_obj : Object
+var $barStart_l; $winTargetRef_l; $fontsize_l; $pbContainerWidth_l; $pbContainerHeight_l; $widthSVG_l; $heightSVG_l; $pbContainerX_l; $pbContainerY_l; $pbContainerCornerRadius; $pbContainerBorderSize; $barX_l; $barY_l; $barWidth_l; $barHeight_l; $barCornerRadius; $barBorderSize; $indice; $barWidth2_l; $width_l : Integer
+var $pict : Picture
+var $displayPercent_b; $barbershop_b; $autoResize : Boolean
+var $percent_r; $offset_r; $left_l; $top_l; $right_l; $bottom_l : Real
+var $pictObjectNamet_t; $title_t; $fontStyle_t; $fontName_t; $textPosition_t; $fontColor_t; $pbContainerBorderColor; $pbContainerBGColor; $windowBGColor; $direction; $svgRef_t; $rectWindowRef_t; $rectBannerBGRef_t; $rectBannerFRef_t; $textBannerFRef_t : Text
+var $pbContainerFGColor; $barFGColor : Text
+var $barX2_l : Real
 
 
-$instance_obj:=$1
-$resultSVG_obj:=New object:C1471
+$instance_obj:=$param1
+$resultSVG_obj:=New object
 
 $winTargetRef_l:=$instance_obj.msc.windowRef
 $barbershop_b:=$instance_obj.bar.isBarbershop
@@ -43,7 +46,7 @@ $displayPercent_b:=$instance_obj.percent.display
 $pictObjectNamet_t:=$instance_obj.bar.pictureFormObjName
 
 If (($instance_obj.progressArea.width+$instance_obj.progressArea.height)=0)
-	OBJECT GET COORDINATES:C663(*;$pictObjectNamet_t;$left_l;$top_l;$right_l;$bottom_l)
+	OBJECT GET COORDINATES(*;$pictObjectNamet_t;$left_l;$top_l;$right_l;$bottom_l)
 	
 	$pbContainerWidth_l:=$right_l-$left_l-10
 	$pbContainerHeight_l:=$bottom_l-$top_l-10
@@ -51,7 +54,7 @@ If (($instance_obj.progressArea.width+$instance_obj.progressArea.height)=0)
 	$widthSVG_l:=$pbContainerWidth_l+10
 	$heightSVG_l:=$pbContainerHeight_l+10
 	
-	$autoResize:=True:C214
+	$autoResize:=True
 	
 Else 
 	$pbContainerWidth_l:=$instance_obj.progressArea.width-10
@@ -59,13 +62,13 @@ Else
 	$widthSVG_l:=$pbContainerWidth_l+10
 	$heightSVG_l:=$pbContainerHeight_l+10
 	
-	$autoResize:=False:C215
+	$autoResize:=False
 End if 
 
 $pbContainerX_l:=$instance_obj.svgArea.positionX
 $pbContainerY_l:=$instance_obj.svgArea.positionY
 
-If (Not:C34($textPosition_t="middle") & ($displayPercent_b))
+If (Not($textPosition_t="middle") & ($displayPercent_b))
 	$heightSVG_l:=$heightSVG_l+($fontsize_l*1.25)
 	If ($textPosition_t="top")
 		$pbContainerY_l:=$pbContainerY_l+($fontsize_l*1.25)
@@ -154,7 +157,7 @@ If ($barbershop_b)
 Else 
 	
 	
-	If (Round:C94(($pbContainerWidth_l*$percent_r/100)+0.5;0)>=($pbContainerCornerRadius*2))  //
+	If (Round(($pbContainerWidth_l*$percent_r/100)+0.5;0)>=($pbContainerCornerRadius*2))  //
 		$width_l:=$barWidth_l*$percent_r/100
 		$rectBannerFRef_t:=SVG_New_rect($svgRef_t;$barX_l;$barY_l;$width_l;$barHeight_l;$barBorderSize;$barCornerRadius;$pbContainerBorderColor;$barFGColor;$barBorderSize)
 	Else 
@@ -173,7 +176,7 @@ If ($displayPercent_b)
 	
 	Case of 
 		: ($textPosition_t="middle")
-			$fontsize_l:=Round:C94($barHeight_l/1.25;0)
+			$fontsize_l:=Round($barHeight_l/1.25;0)
 			
 		: ($textPosition_t="top")
 			$barY_l:=0
@@ -182,27 +185,27 @@ If ($displayPercent_b)
 			$barY_l:=$heightSVG_l-($fontsize_l*1.25)
 			
 		Else 
-			$fontsize_l:=Round:C94($barHeight_l/1.25;0)
+			$fontsize_l:=Round($barHeight_l/1.25;0)
 	End case 
 	
 	
 	
 	$title_t:=$instance_obj.text.title
-	$title_t:=Replace string:C233($title_t;"$value_l";String:C10(Round:C94($percent_r;0)))
-	$title_t:=Replace string:C233($title_t;"$value_r";String:C10($percent_r;"##0.0"))
-	$textBannerFRef_t:=SVG_New_textArea($svgRef_t;$title_t;$barX_l;$barY_l;$barWidth_l;$fontsize_l*1.25;$fontName_t;$fontsize_l;Utl_fontStyle2Constant($fontStyle_t);Align center:K42:3)
+	$title_t:=Replace string($title_t;"$value_l";String(Round($percent_r;0)))
+	$title_t:=Replace string($title_t;"$value_r";String($percent_r;"##0.0"))
+	$textBannerFRef_t:=SVG_New_textArea($svgRef_t;$title_t;$barX_l;$barY_l;$barWidth_l;$fontsize_l*1.25;$fontName_t;$fontsize_l;Utl_fontStyle2Constant($fontStyle_t);Align center)
 	SVG_SET_FONT_COLOR($textBannerFRef_t;$fontColor_t)
 End if 
 
-If (False:C215)
+If (False)
 	SVGTool_SHOW_IN_VIEWER($svgRef_t)
 End if 
 
-SVG EXPORT TO PICTURE:C1017($svgRef_t;$pict)
+SVG EXPORT TO PICTURE($svgRef_t;$pict)
 SVG_CLEAR($svgRef_t)
-OBJECT Get pointer:C1124(Object named:K67:5;$pictObjectNamet_t)->:=$pict
+OBJECT Get pointer(Object named;$pictObjectNamet_t)->:=$pict
 
-If ($autoResize=False:C215)
+If ($autoResize=False)
 	AJUI_ResizePictObjAfterDraw($pictObjectNamet_t;$pict)
 End if 
 

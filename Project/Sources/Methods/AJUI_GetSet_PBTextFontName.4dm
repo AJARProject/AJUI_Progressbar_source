@@ -6,7 +6,9 @@
   //
   // Getter and setter for the font name
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 14:07:29
@@ -18,11 +20,11 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$fontName_t)
+var $fontName_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.percent.font.name
+If (Count parameters=0)
+	$result:=This.percent.font.name
 Else 
-	$fontName_t:=$1
-	This:C1470.percent.font.name:=$fontName_t
+	$fontName_t:=$param1
+	This.percent.font.name:=$fontName_t
 End if 

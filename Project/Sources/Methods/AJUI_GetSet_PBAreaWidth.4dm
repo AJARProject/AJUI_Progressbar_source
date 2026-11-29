@@ -6,7 +6,9 @@
   //
   // Getter and setter for the width of the progressbar
 
-If (False:C215)
+#DECLARE($param1 : Integer) -> $result : Integer
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 27.04.19, 08:10:08
@@ -19,14 +21,14 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($0;$1;$width_l)
+var $width_l : Integer
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.progressArea.width
+If (Count parameters=0)
+	$result:=This.progressArea.width
 Else 
-	$width_l:=$1
+	$width_l:=$param1
 	If ($width_l>=0)
-		This:C1470.progressArea.width:=$width_l
+		This.progressArea.width:=$width_l
 		
 	End if 
 End if 

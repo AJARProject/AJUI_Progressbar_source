@@ -5,7 +5,9 @@
   //
   // This method will generata the SVG and after that will update the form picture object
 
-If (False:C215)
+#DECLARE($param1 : Object)
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 23.05.19, 09:22:05
@@ -18,20 +20,14 @@ If (False:C215)
 End if 
 
 
-C_OBJECT:C1216($1;$instance_obj)
-C_LONGINT:C283($circRadius_l;$margin_l)
-C_LONGINT:C283($widthSVG_l;$heightSVG_l;$x_l;$y_l)
-C_LONGINT:C283($circBarWidth_l;$circBgBarRadius_l)
-C_TEXT:C284($circBarColor_t;$circBarlinecap_t;$barRef_t;$bgBarRef_t;$textFontColor_t)
-C_TEXT:C284($circBgBarColor_t;$circBgBarBorderColor_t;$pictObjectName_t)
-C_LONGINT:C283($circBgBarIntRadius_l;$circBgBarWidth_l)
-C_BOOLEAN:C305($percentDisplay_b;$autoSize_b)
-C_TEXT:C284($title_t;$subtitle_t;$textFontstyle_t)
-C_LONGINT:C283($textFontSize_l;$textAreaWidth_l;$textAreaHeight_l;$textX_l;$textY_l)
-C_REAL:C285($percent;$startX_r;$startY_r)
-C_PICTURE:C286($pict)
+var $instance_obj; $circle; $arc : Object
+var $circRadius_l; $margin_l; $widthSVG_l; $heightSVG_l; $x_l; $y_l; $circBarWidth_l; $circBgBarRadius_l; $circBgBarIntRadius_l; $circBgBarWidth_l; $textFontSize_l; $textAreaWidth_l; $textAreaHeight_l; $textX_l; $textY_l; $pos; $opacity; $textRadiusInt_l : Integer
+var $circBarColor_t; $circBarlinecap_t; $barRef_t; $bgBarRef_t; $textFontColor_t; $circBgBarColor_t; $circBgBarBorderColor_t; $pictObjectName_t; $title_t; $subtitle_t; $textFontstyle_t; $textValue_t; $textFontName_t; $svgRef_t; $textRef_t : Text
+var $percentDisplay_b; $autoSize_b : Boolean
+var $percent; $startX_r; $startY_r; $left_l; $top_l; $right_l; $bottom_l : Real
+var $pict : Picture
 
-$instance_obj:=$1
+$instance_obj:=$param1
 
 $margin_l:=20
 
@@ -40,7 +36,7 @@ $pictObjectName_t:=$instance_obj.cpb.bar.pictureFormObjName
 
 If ($autoSize_b)
 	
-	OBJECT GET COORDINATES:C663(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
+	OBJECT GET COORDINATES(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
 	
 	$widthSVG_l:=$right_l-$left_l
 	$heightSVG_l:=$bottom_l-$top_l
@@ -52,7 +48,7 @@ If ($autoSize_b)
 		$widthSVG_l:=$heightSVG_l
 	End if 
 	
-	$circRadius_l:=Round:C94(($widthSVG_l/2)-$margin_l;0)
+	$circRadius_l:=Round(($widthSVG_l/2)-$margin_l;0)
 	
 Else 
 	$circRadius_l:=$instance_obj.cpb.radius
@@ -88,26 +84,26 @@ If ($percentDisplay_b)
 	  // text
 	$textFontColor_t:=$instance_obj.cpb.percent.font.color
 	$textFontSize_l:=$instance_obj.cpb.percent.font.size
-	$pos:=Position:C15(":";$textFontColor_t)
+	$pos:=Position(":";$textFontColor_t)
 	If ($pos>0)
-		$opacity:=Num:C11(Substring:C12($textFontColor_t;$pos+1))
-		$textFontColor_t:=Substring:C12($textFontColor_t;1;$pos-1)
+		$opacity:=Num(Substring($textFontColor_t;$pos+1))
+		$textFontColor_t:=Substring($textFontColor_t;1;$pos-1)
 	End if 
 	
 	$title_t:=$instance_obj.cpb.text.title
 	$subtitle_t:=$instance_obj.cpb.text.subtitle
 	
-	$title_t:=Replace string:C233($title_t;"$value_l";String:C10(Round:C94($percent;0)))
-	$subtitle_t:=Replace string:C233($subtitle_t;"$value_l";String:C10(Round:C94($percent;0)))
+	$title_t:=Replace string($title_t;"$value_l";String(Round($percent;0)))
+	$subtitle_t:=Replace string($subtitle_t;"$value_l";String(Round($percent;0)))
 	
-	$title_t:=Replace string:C233($title_t;"$value_r";String:C10($percent;"##0.0"))
-	$subtitle_t:=Replace string:C233($subtitle_t;"$value_r";String:C10($percent;"##0.0"))
-	
-	
+	$title_t:=Replace string($title_t;"$value_r";String($percent;"##0.0"))
+	$subtitle_t:=Replace string($subtitle_t;"$value_r";String($percent;"##0.0"))
 	
 	
-	$textValue_t:="<span style=\"font-size:"+String:C10($textFontSize_l)+"pt;color:"+$textFontColor_t+"\">"+$title_t+"</span><br/>"
-	$textValue_t:=$textValue_t+"<span style=\"font-size:"+String:C10($textFontSize_l*0.6;"###0")+"pt;color:"+$textFontColor_t+"\">"+$subtitle_t+"</span>"
+	
+	
+	$textValue_t:="<span style=\"font-size:"+String($textFontSize_l)+"pt;color:"+$textFontColor_t+"\">"+$title_t+"</span><br/>"
+	$textValue_t:=$textValue_t+"<span style=\"font-size:"+String($textFontSize_l*0.6;"###0")+"pt;color:"+$textFontColor_t+"\">"+$subtitle_t+"</span>"
 	
 	
 	
@@ -124,9 +120,7 @@ End if
   //draw SVG
 $svgRef_t:=SVG_New ($widthSVG_l;$heightSVG_l)
 
-C_OBJECT:C1216($circle)
-C_TEXT:C284($bgBarRef_t)
-$circle:=New object:C1471
+$circle:=New object
   // background circular progressbar
 $circle.parentSVGObject:=$svgRef_t
 $circle.x:=$x_l
@@ -138,9 +132,7 @@ $circle.strokeWidth:=$circBgBarWidth_l
 $bgBarRef_t:=AJUI_initSVGCircle ($circle)
 
   // background circular progressbar
-C_OBJECT:C1216($arc)
-C_TEXT:C284($barRef_t)
-$arc:=New object:C1471
+$arc:=New object
 $arc.parentSVGObject:=$svgRef_t
 $arc.x:=$x_l
 $arc.y:=$y_l
@@ -167,16 +159,16 @@ Else
 End if 
 
 If ($percentDisplay_b)
-	$textRef_t:=SVG_New_textArea ($svgRef_t;$textValue_t;$textX_l;$textY_l;$textAreaWidth_l;$textAreaHeight_l;$textFontName_t;$circBgBarintRadius_l;Utl_fontStyle2Constant ($textFontstyle_t);Align center:K42:3)
+	$textRef_t:=SVG_New_textArea ($svgRef_t;$textValue_t;$textX_l;$textY_l;$textAreaWidth_l;$textAreaHeight_l;$textFontName_t;$circBgBarintRadius_l;Utl_fontStyle2Constant ($textFontstyle_t);Align center)
 	SVG_SET_OPACITY ($textRef_t;$opacity;$opacity)
 End if 
 
-If (False:C215)
+If (False)
 	SVGTool_SHOW_IN_VIEWER ($svgRef_t)
 End if 
 
-SVG EXPORT TO PICTURE:C1017($svgRef_t;$pict)
+SVG EXPORT TO PICTURE($svgRef_t;$pict)
 SVG_CLEAR ($svgRef_t)
 
-OBJECT Get pointer:C1124(Object named:K67:5;$pictObjectName_t)->:=$pict
+OBJECT Get pointer(Object named;$pictObjectName_t)->:=$pict
 AJUI_ResizePictObjAfterDraw ($pictObjectName_t;$pict)

@@ -1,6 +1,7 @@
 //%attributes = {"invisible":true}
-C_TEXT:C284($svg_t)
 
+var $svg_t; $bar_t; $background_t : Text
+var $cornerRadius_l; $width_l; $height_l; $border_l : Integer
 $cornerRadius_l:=10
 $width_l:=0
 $height_l:=0

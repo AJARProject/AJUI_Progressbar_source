@@ -1,24 +1,26 @@
-$self:=OBJECT Get pointer:C1124(Object current:K67:2)
+var $self : Pointer
+var $evt : Integer
+$self:=OBJECT Get pointer(Object current)
 
-$evt:=Form event code:C388
+$evt:=Form event code
 Case of 
 		
-	: ($evt=On Load:K2:1)
+	: ($evt=On Load)
 		
-		ARRAY TEXT:C222($self->;0)
-		APPEND TO ARRAY:C911($self->;"none")
-		APPEND TO ARRAY:C911($self->;"Bold")
-		APPEND TO ARRAY:C911($self->;"Italic")
-		APPEND TO ARRAY:C911($self->;"Underline")
-		APPEND TO ARRAY:C911($self->;"Strikethrough")
+		ARRAY TEXT($self->;0)
+		APPEND TO ARRAY($self->;"none")
+		APPEND TO ARRAY($self->;"Bold")
+		APPEND TO ARRAY($self->;"Italic")
+		APPEND TO ARRAY($self->;"Underline")
+		APPEND TO ARRAY($self->;"Strikethrough")
 		$self->:=2
 		
-	: ($evt=On Data Change:K2:15)
-		Form:C1466.mycpb.CPBFontStyle($self->{$self->})
+	: ($evt=On Data Change)
+		Form.mycpb.CPBFontStyle($self->{$self->})
 		HDI_drawItCircularPB 
 		
-	: ($evt=On Clicked:K2:4)
-		Form:C1466.mycpb.CPBFontStyle($self->{$self->})
+	: ($evt=On Clicked)
+		Form.mycpb.CPBFontStyle($self->{$self->})
 		HDI_drawItCircularPB 
 		
 End case 

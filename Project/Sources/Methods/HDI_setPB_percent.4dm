@@ -8,7 +8,7 @@
 //
 // short_description
 
-If (False:C215)
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Gary Criblez
 	// Date and time: 27.05.19, 08:58:17
@@ -20,5 +20,5 @@ If (False:C215)
 	// ----------------------------------------------------
 End if 
 
-Form:C1466.progressbar.title("$value_l %")
-Form:C1466.progressbar.draw()
+Form.progressbar.title("$value_l %")
+Form.progressbar.draw()

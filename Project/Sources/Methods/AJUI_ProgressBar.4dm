@@ -4,7 +4,9 @@
   //
   // Return the ProgressBar class
 
-If (False:C215)
+#DECLARE() -> $result : Object
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 19.06.20, 15:24:02
@@ -16,5 +18,4 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_OBJECT:C1216($0)
-$0:=cs:C1710.ProgressBar
+$result:=cs.ProgressBar

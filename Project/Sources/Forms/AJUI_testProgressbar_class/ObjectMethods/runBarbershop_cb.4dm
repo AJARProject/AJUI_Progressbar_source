@@ -1,26 +1,27 @@
-C_POINTER:C301($self)
-C_TEXT:C284($instanceName_t)
 
-$self:=OBJECT Get pointer:C1124(Object current:K67:2)
-$evt:=Form event code:C388
+var $self : Pointer
+var $instanceName_t : Text
+var $evt : Integer
+$self:=OBJECT Get pointer(Object current)
+$evt:=Form event code
 Case of 
-	: ($evt=On Load:K2:1)
+	: ($evt=On Load)
 		$self->:=1
-		OBJECT SET TITLE:C194($self->;"Launch BarberShop")
-		OBJECT SET RGB COLORS:C628($self->;0x00FF;Background color none:K23:10)
+		OBJECT SET TITLE($self->;"Launch BarberShop")
+		OBJECT SET RGB COLORS($self->;0x00FF;Background color none)
 		
-	: ($evt=On Clicked:K2:4)
-		$instanceName_t:=Form:C1466.progressbar.name()
+	: ($evt=On Clicked)
+		$instanceName_t:=Form.progressbar.name()
 		
-		If (Storage:C1525.barbershop.run[$instanceName_t])
-			OBJECT SET TITLE:C194($self->;"Launch BarberShop")
-			OBJECT SET RGB COLORS:C628($self->;0x00FF;Background color none:K23:10)
-			Form:C1466.progressbar.abort()
+		If (Storage.barbershop.run[$instanceName_t])
+			OBJECT SET TITLE($self->;"Launch BarberShop")
+			OBJECT SET RGB COLORS($self->;0x00FF;Background color none)
+			Form.progressbar.abort()
 		Else 
-			OBJECT SET TITLE:C194($self->;"Stop BarberShop")
-			OBJECT SET RGB COLORS:C628($self->;0x00FF0000;Background color none:K23:10)
-			Form:C1466.progressbar.title("Loading ...")
-			Form:C1466.progressbar.barberShop()
+			OBJECT SET TITLE($self->;"Stop BarberShop")
+			OBJECT SET RGB COLORS($self->;0x00FF0000;Background color none)
+			Form.progressbar.title("Loading ...")
+			Form.progressbar.barberShop()
 		End if 
 		
 End case 

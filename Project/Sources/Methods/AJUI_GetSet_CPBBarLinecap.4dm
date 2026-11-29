@@ -6,7 +6,9 @@
   //
   // Getter and setter for the shape of the bar linecap
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 28.05.19, 14:17:52
@@ -19,11 +21,11 @@ If (False:C215)
 End if 
 
 
-C_TEXT:C284($0;$1;$linecap_t)
+var $linecap_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.bar.linecap
+If (Count parameters=0)
+	$result:=This.cpb.bar.linecap
 Else 
-	$linecap_t:=$1
-	This:C1470.cpb.bar.linecap:=$linecap_t
+	$linecap_t:=$param1
+	This.cpb.bar.linecap:=$linecap_t
 End if 

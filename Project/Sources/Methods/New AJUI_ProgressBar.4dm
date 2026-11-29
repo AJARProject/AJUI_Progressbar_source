@@ -6,7 +6,9 @@
   // This method return an instance of a progressbar with the default values
 
 
-If (False:C215)
+#DECLARE() -> $result : Object
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 16.05.19, 14:33:24
@@ -18,12 +20,12 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_OBJECT:C1216($0;$instance_obj)
+var $instance_obj : Object
 
-$instance_obj:=New object:C1471
+$instance_obj:=New object
 
 AJUI_PB_Init ($instance_obj)
 AJUI_PB_initFormulas ($instance_obj)
 
-$0:=$instance_obj
+$result:=$instance_obj
 

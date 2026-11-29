@@ -8,7 +8,7 @@
 //
 // short_description
 
-If (False:C215)
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Maurice Inzirillo
 	// Date and time: 23.05.19, 09:22:16
@@ -21,4 +21,4 @@ If (False:C215)
 End if 
 
 
-Form:C1466.mycpb.draw()
+Form.mycpb.draw()

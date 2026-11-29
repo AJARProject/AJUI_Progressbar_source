@@ -1,51 +1,52 @@
-$evt:=Form event code:C388
+var $evt : Integer
+$evt:=Form event code
 Case of 
 		
-	: ($evt=On Load:K2:1)
+	: ($evt=On Load)
 		
-		Form:C1466.mypb1:=New object:C1471
-		Form:C1466.mypb1:=New AJUI_ProgressBar 
-		Form:C1466.mypb1.PBAreaHeight(20)
-		Form:C1466.mypb1.PBAreaWidth(400)
-		Form:C1466.mypb1.PBPercentValue(0)
-		Form:C1466.mypb1.PBTitle("Step 0/3")
-		Form:C1466.mypb1.PBActivateAnimation(False:C215)
-		Form:C1466.mypb1.PBPictFormObjName("PB_fo1")
-		Form:C1466.mypb1.LaunchProgressBar()
+		Form.mypb1:=New object
+		Form.mypb1:=New AJUI_ProgressBar 
+		Form.mypb1.PBAreaHeight(20)
+		Form.mypb1.PBAreaWidth(400)
+		Form.mypb1.PBPercentValue(0)
+		Form.mypb1.PBTitle("Step 0/3")
+		Form.mypb1.PBActivateAnimation(False)
+		Form.mypb1.PBPictFormObjName("PB_fo1")
+		Form.mypb1.LaunchProgressBar()
 		
-		Form:C1466.mycpb1:=New object:C1471
-		Form:C1466.mycpb1:=New AJUI_CircularProgressBar 
+		Form.mycpb1:=New object
+		Form.mycpb1:=New AJUI_CircularProgressBar 
 		  //Form.mycpb1.CPBExternalRadius(70)
-		Form:C1466.mycpb1.CPBPercentValue(0)
-		Form:C1466.mycpb1.CPBActivateAnimation(True:C214)
-		Form:C1466.mycpb1.CPBPictFormObjName("circularPB_fo1")
-		Form:C1466.mycpb1.LaunchCircularProgressBar()
+		Form.mycpb1.CPBPercentValue(0)
+		Form.mycpb1.CPBActivateAnimation(True)
+		Form.mycpb1.CPBPictFormObjName("circularPB_fo1")
+		Form.mycpb1.LaunchCircularProgressBar()
 		
-		Form:C1466.mycpb2:=New object:C1471
-		Form:C1466.mycpb2:=New AJUI_CircularProgressBar 
+		Form.mycpb2:=New object
+		Form.mycpb2:=New AJUI_CircularProgressBar 
 		  //Form.mycpb2.CPBExternalRadius(70)
-		Form:C1466.mycpb1.CPBActivateAnimation(True:C214)
-		Form:C1466.mycpb2.CPBPercentValue(0)
-		Form:C1466.mycpb2.CPBActivateAnimation(True:C214)
-		Form:C1466.mycpb2.CPBPictFormObjName("circularPB_fo2")
-		Form:C1466.mycpb2.LaunchCircularProgressBar()
+		Form.mycpb1.CPBActivateAnimation(True)
+		Form.mycpb2.CPBPercentValue(0)
+		Form.mycpb2.CPBActivateAnimation(True)
+		Form.mycpb2.CPBPictFormObjName("circularPB_fo2")
+		Form.mycpb2.LaunchCircularProgressBar()
 		
-		Form:C1466.mycpb3:=New object:C1471
-		Form:C1466.mycpb3:=New AJUI_CircularProgressBar 
+		Form.mycpb3:=New object
+		Form.mycpb3:=New AJUI_CircularProgressBar 
 		  //Form.mycpb3.CPBExternalRadius(70)
-		Form:C1466.mycpb3.CPBActivateAnimation(True:C214)
-		Form:C1466.mycpb3.CPBPercentValue(0)
-		Form:C1466.mycpb3.CPBPictFormObjName("circularPB_fo3")
-		Form:C1466.mycpb3.LaunchCircularProgressBar()
+		Form.mycpb3.CPBActivateAnimation(True)
+		Form.mycpb3.CPBPercentValue(0)
+		Form.mycpb3.CPBPictFormObjName("circularPB_fo3")
+		Form.mycpb3.LaunchCircularProgressBar()
 		
 		
-	: ($evt=On Close Box:K2:21)
+	: ($evt=On Close Box)
 		
-		Form:C1466.mypb1.StopPBProcess()
-		Form:C1466.mycpb1.StopCPBProcess()
-		Form:C1466.mycpb2.StopCPBProcess()
-		Form:C1466.mycpb3.StopCPBProcess()
-		CANCEL:C270
+		Form.mypb1.StopPBProcess()
+		Form.mycpb1.StopCPBProcess()
+		Form.mycpb2.StopCPBProcess()
+		Form.mycpb3.StopCPBProcess()
+		CANCEL
 		
 		
 End case 

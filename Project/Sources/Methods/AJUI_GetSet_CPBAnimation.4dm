@@ -6,7 +6,9 @@
 //
 // Getter and setter method to activate/inactivate the animation
 
-If (False:C215)
+#DECLARE($param1 : Boolean) -> $result : Boolean
+
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Gary Criblez
 	// Date and time: 03.06.19, 15:36:59
@@ -19,11 +21,11 @@ If (False:C215)
 End if 
 
 
-C_BOOLEAN:C305($0;$1;$activateAnimation_b)
+var $activateAnimation_b : Boolean
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.percent.animated
+If (Count parameters=0)
+	$result:=This.cpb.percent.animated
 Else 
-	$activateAnimation_b:=$1
-	This:C1470.cpb.percent.animated:=$activateAnimation_b
+	$activateAnimation_b:=$param1
+	This.cpb.percent.animated:=$activateAnimation_b
 End if 

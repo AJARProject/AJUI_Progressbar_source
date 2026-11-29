@@ -2,7 +2,7 @@
   // HDI_Dialog_TestPB (  ) 
 
 
-If (False:C215)
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 06.06.19, 10:36:08
@@ -14,7 +14,7 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($winRef_l)
+var $winRef_l : Integer
 
-$winRef_l:=Open form window:C675("AJUI_testProgressbar_class";Plain form window:K39:10;On the left:K39:2;At the top:K39:5)
-DIALOG:C40("AJUI_testProgressbar_class")
+$winRef_l:=Open form window("AJUI_testProgressbar_class";Plain form window;On the left;At the top)
+DIALOG("AJUI_testProgressbar_class")

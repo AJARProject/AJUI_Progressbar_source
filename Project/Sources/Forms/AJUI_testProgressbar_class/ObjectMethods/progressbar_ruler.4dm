@@ -1,3 +1,3 @@
 
-Form:C1466.progressbar.value(OBJECT Get value:C1743(OBJECT Get name:C1087(Object current:K67:2)))
+Form.progressbar.value(OBJECT Get value(OBJECT Get name(Object current)))
 HDI_setPB_percent

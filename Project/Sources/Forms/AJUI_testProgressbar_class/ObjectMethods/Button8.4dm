@@ -1,8 +1,9 @@
 
-Form:C1466.progressbar.abort()
-Form:C1466.progressbar.value(0)
+var $self : Pointer
+Form.progressbar.abort()
+Form.progressbar.value(0)
 
-$self:=OBJECT Get pointer:C1124(Object named:K67:5;"runBarbershop_cb")
+$self:=OBJECT Get pointer(Object named;"runBarbershop_cb")
 
-OBJECT SET TITLE:C194($self->;"Launch BarberShop")
-OBJECT SET RGB COLORS:C628($self->;0x00FF;Background color none:K23:10)
+OBJECT SET TITLE($self->;"Launch BarberShop")
+OBJECT SET RGB COLORS($self->;0x00FF;Background color none)

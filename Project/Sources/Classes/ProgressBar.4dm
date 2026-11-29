@@ -1,9 +1,9 @@
 Class constructor
 	
-	AJUI_PB_Init(This:C1470)
+	AJUI_PB_Init(This)
 	
 	
-Function height
+Function height($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Container
 	// ----------------------
@@ -12,15 +12,14 @@ Function height
 	// $1 : (longint) (optional) height
 	// $0 : (longint) (return) current height
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBAreaHeight
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBAreaHeight
 	Else 
-		AJUI_GetSet_PBAreaHeight($1)
+		AJUI_GetSet_PBAreaHeight($param1)
 	End if 
 	
-Function width
+Function width($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Container
 	// ----------------------
@@ -29,15 +28,14 @@ Function width
 	// $1 : (longint) (optional) width
 	// $0 : (longint) (return) current width
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBAreaWidth
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBAreaWidth
 	Else 
-		AJUI_GetSet_PBAreaWidth($1)
+		AJUI_GetSet_PBAreaWidth($param1)
 	End if 
 	
-Function backgroundColor
+Function backgroundColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Container
 	// ----------------------
@@ -46,16 +44,15 @@ Function backgroundColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBGColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBGColor
 	Else 
-		AJUI_GetSet_PBBGColor($1)
+		AJUI_GetSet_PBBGColor($param1)
 	End if 
 	
 	
-Function bgColor
+Function bgColor($param1 : Text) -> $result : Text
 	// Alias for backgroundColor
 	// ----------------------
 	// Container
@@ -65,15 +62,14 @@ Function bgColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBGColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBGColor
 	Else 
-		AJUI_GetSet_PBBGColor($1)
+		AJUI_GetSet_PBBGColor($param1)
 	End if 
 	
-Function borderColor
+Function borderColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Container
 	// ----------------------
@@ -82,15 +78,14 @@ Function borderColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current border color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBorderColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBorderColor
 	Else 
-		AJUI_GetSet_PBBorderColor($1)
+		AJUI_GetSet_PBBorderColor($param1)
 	End if 
 	
-Function borderSize
+Function borderSize($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Container
 	// ----------------------
@@ -99,15 +94,14 @@ Function borderSize
 	// $1 : (longint) (optional) size
 	// $0 : (longint) (return) current border size
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBorderSize
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBorderSize
 	Else 
-		AJUI_GetSet_PBBorderSize($1)
+		AJUI_GetSet_PBBorderSize($param1)
 	End if 
 	
-Function cornerRadius
+Function cornerRadius($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Container
 	// ----------------------
@@ -116,15 +110,14 @@ Function cornerRadius
 	// $1 : (longint) (optional) corner radius
 	// $0 : (longint) (return) current corner radius
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBCornerRadius
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBCornerRadius
 	Else 
-		AJUI_GetSet_PBCornerRadius($1)
+		AJUI_GetSet_PBCornerRadius($param1)
 	End if 
 	
-Function windowColor
+Function windowColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// SVG Area
 	// ----------------------
@@ -133,15 +126,14 @@ Function windowColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current window BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBWindowColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBWindowColor
 	Else 
-		AJUI_GetSet_PBWindowColor($1)
+		AJUI_GetSet_PBWindowColor($param1)
 	End if 
 	
-Function textPosition
+Function textPosition($param1 : Text) -> $result : Text
 	// ----------------------
 	// Text
 	// ----------------------
@@ -150,15 +142,14 @@ Function textPosition
 	// $1 : (text) (optional) position
 	// $0 : (text) (return) current text position
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextPosition
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextPosition
 	Else 
-		AJUI_GetSet_PBTextPosition($1)
+		AJUI_GetSet_PBTextPosition($param1)
 	End if 
 	
-Function title
+Function title($param1 : Text) -> $result : Text
 	// ----------------------
 	// Text
 	// ----------------------
@@ -167,15 +158,14 @@ Function title
 	// $1 : (text) (optional) title
 	// $0 : (text) (return) current title
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTitle
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTitle
 	Else 
-		AJUI_GetSet_PBTitle($1)
+		AJUI_GetSet_PBTitle($param1)
 	End if 
 	
-Function barColor
+Function barColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Bar
 	// ----------------------
@@ -184,15 +174,14 @@ Function barColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current bar color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBarColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBarColor
 	Else 
-		AJUI_GetSet_PBBarColor($1)
+		AJUI_GetSet_PBBarColor($param1)
 	End if 
 	
-Function barOffset
+Function barOffset($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Bar
 	// ----------------------
@@ -201,15 +190,14 @@ Function barOffset
 	// $1 : (longint) (optional) offset
 	// $0 : (longint) (return) current bar offset
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBarOffset
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBarOffset
 	Else 
-		AJUI_GetSet_PBBarOffset($1)
+		AJUI_GetSet_PBBarOffset($param1)
 	End if 
 	
-Function barSpeed
+Function barSpeed($param1 : Real) -> $result : Real
 	// ----------------------
 	// Bar
 	// ----------------------
@@ -218,15 +206,14 @@ Function barSpeed
 	// $1 : (real) (optional) speed
 	// $0 : (real) (return) current speed
 	
-	C_REAL:C285($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBBarSpeed
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBBarSpeed
 	Else 
-		AJUI_GetSet_PBBarSpeed($1)
+		AJUI_GetSet_PBBarSpeed($param1)
 	End if 
 	
-Function name
+Function name($param1 : Text) -> $result : Text
 	// ----------------------
 	// Bar
 	// ----------------------
@@ -235,15 +222,14 @@ Function name
 	// $1 : (text) (optional) picture form object name
 	// $0 : (text) (return) current form object
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBPictFormObjName
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBPictFormObjName
 	Else 
-		AJUI_GetSet_PBPictFormObjName($1)
+		AJUI_GetSet_PBPictFormObjName($param1)
 	End if 
 	
-Function animated
+Function animated($param1 : Boolean) -> $result : Boolean
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -252,15 +238,14 @@ Function animated
 	// $1 : (boolean) (optional) activate/inactivate
 	// $0 : (boolean) (return) animation activated ?
 	
-	C_BOOLEAN:C305($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBAnimation
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBAnimation
 	Else 
-		AJUI_GetSet_PBAnimation($1)
+		AJUI_GetSet_PBAnimation($param1)
 	End if 
 	
-Function showText
+Function showText($param1 : Boolean) -> $result : Boolean
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -269,15 +254,14 @@ Function showText
 	// $1 : (boolean) (optional) show/hide
 	// $0 : (boolean) (return) show title ?
 	
-	C_BOOLEAN:C305($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBPercentDisplay
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBPercentDisplay
 	Else 
-		AJUI_GetSet_PBPercentDisplay($1)
+		AJUI_GetSet_PBPercentDisplay($param1)
 	End if 
 	
-Function fontColor
+Function fontColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -286,15 +270,14 @@ Function fontColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current text color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextFontColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextFontColor
 	Else 
-		AJUI_GetSet_PBTextFontColor($1)
+		AJUI_GetSet_PBTextFontColor($param1)
 	End if 
 	
-Function color
+Function color($param1 : Text) -> $result : Text
 	// Alias for fontColor
 	// ----------------------
 	// Percent
@@ -304,15 +287,14 @@ Function color
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current text color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextFontColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextFontColor
 	Else 
-		AJUI_GetSet_PBTextFontColor($1)
+		AJUI_GetSet_PBTextFontColor($param1)
 	End if 
 	
-Function fontName
+Function fontName($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -321,15 +303,14 @@ Function fontName
 	// $1 : (text) (optional) font name
 	// $0 : (text) (return) current font name
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextFontName
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextFontName
 	Else 
-		AJUI_GetSet_PBTextFontName($1)
+		AJUI_GetSet_PBTextFontName($param1)
 	End if 
 	
-Function fontSize
+Function fontSize($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -338,15 +319,14 @@ Function fontSize
 	// $1 : (longint) (optional) font size
 	// $0 : (longint) (return) current font size
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextFontSize
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextFontSize
 	Else 
-		AJUI_GetSet_PBTextFontSize($1)
+		AJUI_GetSet_PBTextFontSize($param1)
 	End if 
 	
-Function fontStyle
+Function fontStyle($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -355,15 +335,14 @@ Function fontStyle
 	// $1 : (text) (optional) font style
 	// $0 : (text) (return) current font style
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBTextFontStyle
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBTextFontStyle
 	Else 
-		AJUI_GetSet_PBTextFontStyle($1)
+		AJUI_GetSet_PBTextFontStyle($param1)
 	End if 
 	
-Function value
+Function value($param1 : Real) -> $result : Real
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -372,17 +351,16 @@ Function value
 	// $1 : (real) (optional) value between 0 and 100
 	// $0 : (real) (return) current percent value
 	
-	C_REAL:C285($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_PBPercentValue
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_PBPercentValue
 	Else 
-		AJUI_GetSet_PBPercentValue($1)
+		AJUI_GetSet_PBPercentValue($param1)
 		// TODO: automatically draw the progress when setting a value
 		//AJUI_LaunchPBProcess
 	End if 
 	
-Function draw
+Function draw($param1 : Integer)
 	// ----------------------
 	// Process
 	// ----------------------
@@ -391,15 +369,14 @@ Function draw
 	// $1 : (longint) (optional) form window ref
 	
 	
-	C_LONGINT:C283($1)
 	
-	If (Count parameters:C259=0)
+	If (Count parameters=0)
 		AJUI_LaunchPBProcess
 	Else 
-		AJUI_LaunchPBProcess($1)
+		AJUI_LaunchPBProcess($param1)
 	End if 
 	
-Function barberShop
+Function barberShop($param1 : Integer)
 	// ----------------------
 	// Process
 	// ----------------------
@@ -408,12 +385,11 @@ Function barberShop
 	// $1 : (longint) (optional) form window ref
 	
 	
-	C_LONGINT:C283($1)
 	
-	If (Count parameters:C259=0)
+	If (Count parameters=0)
 		AJUI_LaunchBarberShopProcess
 	Else 
-		AJUI_LaunchBarberShopProcess($1)
+		AJUI_LaunchBarberShopProcess($param1)
 	End if 
 	
 Function abort

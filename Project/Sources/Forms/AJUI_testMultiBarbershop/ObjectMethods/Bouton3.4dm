@@ -1,11 +1,11 @@
 
 Case of 
-	: (Form event code:C388=On Clicked:K2:4)
+	: (Form event code=On Clicked)
 		
 		
-		Form:C1466.mypb1.StopPBProcess()
-		Form:C1466.mypb2.StopPBProcess()
-		Form:C1466.mypb3.StopPBProcess()
+		Form.mypb1.StopPBProcess()
+		Form.mypb2.StopPBProcess()
+		Form.mypb3.StopPBProcess()
 		
 		
 		

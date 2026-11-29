@@ -1,9 +1,9 @@
 Class constructor
 	
-	AJUI_CPB_Init(This:C1470)
+	AJUI_CPB_Init(This)
 	
 	
-Function radius
+Function radius($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Circular bar
 	// ----------------------
@@ -12,15 +12,14 @@ Function radius
 	// $1 : (longint) (optional) radius size
 	// $0 : (longint) (return) current radius size
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBRadius
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBRadius
 	Else 
-		AJUI_GetSet_CPBRadius($1)
+		AJUI_GetSet_CPBRadius($param1)
 	End if 
 	
-Function sizeAuto
+Function sizeAuto($param1 : Boolean) -> $result : Boolean
 	// ----------------------
 	// Circular bar
 	// ----------------------
@@ -29,15 +28,14 @@ Function sizeAuto
 	// $1 : (boolean) (optional) activate/inactivate
 	// $0 : (boolean) (return) auto sized radius ?
 	
-	C_BOOLEAN:C305($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBRadiusAutoSize
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBRadiusAutoSize
 	Else 
-		AJUI_GetSet_CPBRadiusAutoSize($1)
+		AJUI_GetSet_CPBRadiusAutoSize($param1)
 	End if 
 	
-Function backgroundColor
+Function backgroundColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Background bar
 	// ----------------------
@@ -46,15 +44,14 @@ Function backgroundColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current bar BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBackgroundColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBackgroundColor
 	Else 
-		AJUI_GetSet_CPBBackgroundColor($1)
+		AJUI_GetSet_CPBBackgroundColor($param1)
 	End if 
 	
-Function bgColor
+Function bgColor($param1 : Text) -> $result : Text
 	// Alias for backgroundColor
 	// ----------------------
 	// Background bar
@@ -64,15 +61,14 @@ Function bgColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current bar BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBackgroundColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBackgroundColor
 	Else 
-		AJUI_GetSet_CPBBackgroundColor($1)
+		AJUI_GetSet_CPBBackgroundColor($param1)
 	End if 
 	
-Function fillColor
+Function fillColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Background bar
 	// ----------------------
@@ -81,16 +77,15 @@ Function fillColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current internal BG color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBackgroundFillCo
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBackgroundFillCo
 	Else 
-		AJUI_GetSet_CPBBackgroundFillCo($1)
+		AJUI_GetSet_CPBBackgroundFillCo($param1)
 	End if 
 	
 	
-Function backgroundWidth
+Function backgroundWidth($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Background bar
 	// ----------------------
@@ -99,15 +94,14 @@ Function backgroundWidth
 	// $1 : (longint) (optional) widht
 	// $0 : (longint) (return) current BG width
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBackgroundWidth
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBackgroundWidth
 	Else 
-		AJUI_GetSet_CPBBackgroundWidth($1)
+		AJUI_GetSet_CPBBackgroundWidth($param1)
 	End if 
 	
-Function bgWidth
+Function bgWidth($param1 : Integer) -> $result : Integer
 	// Alias for backgroundWidth
 	// ----------------------
 	// Background bar
@@ -117,15 +111,14 @@ Function bgWidth
 	// $1 : (longint) (optional) widht
 	// $0 : (longint) (return) current BG width
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBackgroundWidth
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBackgroundWidth
 	Else 
-		AJUI_GetSet_CPBBackgroundWidth($1)
+		AJUI_GetSet_CPBBackgroundWidth($param1)
 	End if 
 	
-Function title
+Function title($param1 : Text) -> $result : Text
 	// ----------------------
 	// Text
 	// ----------------------
@@ -134,15 +127,14 @@ Function title
 	// $1 : (text) (optional) title
 	// $0 : (text) (return) current title
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTitle
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTitle
 	Else 
-		AJUI_GetSet_CPBTitle($1)
+		AJUI_GetSet_CPBTitle($param1)
 	End if 
 	
-Function subtitle
+Function subtitle($param1 : Text) -> $result : Text
 	// ----------------------
 	// Text
 	// ----------------------
@@ -151,15 +143,14 @@ Function subtitle
 	// $1 : (text) (optional) subtitle
 	// $0 : (text) (return) current subtitle
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBSubtitle
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBSubtitle
 	Else 
-		AJUI_GetSet_CPBSubtitle($1)
+		AJUI_GetSet_CPBSubtitle($param1)
 	End if 
 	
-Function barColor
+Function barColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// ProgressBar
 	// ----------------------
@@ -168,15 +159,14 @@ Function barColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current bar color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBarColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBarColor
 	Else 
-		AJUI_GetSet_CPBBarColor($1)
+		AJUI_GetSet_CPBBarColor($param1)
 	End if 
 	
-Function lineCap
+Function lineCap($param1 : Text) -> $result : Text
 	// ----------------------
 	// ProgressBar
 	// ----------------------
@@ -185,15 +175,14 @@ Function lineCap
 	// $1 : (text) (optional) linecap
 	// $0 : (text) (return) current linecap
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBarLinecap
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBarLinecap
 	Else 
-		AJUI_GetSet_CPBBarLinecap($1)
+		AJUI_GetSet_CPBBarLinecap($param1)
 	End if 
 	
-Function barSpeed
+Function barSpeed($param1 : Real) -> $result : Real
 	// ----------------------
 	// ProgressBar
 	// ----------------------
@@ -202,15 +191,14 @@ Function barSpeed
 	// $1 : (real) (optional) speed
 	// $0 : (real) (return) current speed
 	
-	C_REAL:C285($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBarSpeed
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBarSpeed
 	Else 
-		AJUI_GetSet_CPBBarSpeed($1)
+		AJUI_GetSet_CPBBarSpeed($param1)
 	End if 
 	
-Function width
+Function width($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// ProgressBar
 	// ----------------------
@@ -219,15 +207,14 @@ Function width
 	// $1 : (longint) (optional) width
 	// $0 : (longint) (return) current bar width
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBBarWidth
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBBarWidth
 	Else 
-		AJUI_GetSet_CPBBarWidth($1)
+		AJUI_GetSet_CPBBarWidth($param1)
 	End if 
 	
-Function name
+Function name($param1 : Text) -> $result : Text
 	// ----------------------
 	// ProgressBar
 	// ----------------------
@@ -236,15 +223,14 @@ Function name
 	// $1 : (text) (optional) picture form object name
 	// $0 : (text) (return) current  form object
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBPictFormObjName
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBPictFormObjName
 	Else 
-		AJUI_GetSet_CPBPictFormObjName($1)
+		AJUI_GetSet_CPBPictFormObjName($param1)
 	End if 
 	
-Function animated
+Function animated($param1 : Boolean) -> $result : Boolean
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -253,15 +239,14 @@ Function animated
 	// $1 : (boolean) (optional) activate/inactivate
 	// $0 : (boolean) (return) animation activated ?
 	
-	C_BOOLEAN:C305($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBAnimation
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBAnimation
 	Else 
-		AJUI_GetSet_CPBAnimation($1)
+		AJUI_GetSet_CPBAnimation($param1)
 	End if 
 	
-Function showText
+Function showText($param1 : Boolean) -> $result : Boolean
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -270,15 +255,14 @@ Function showText
 	// $1 : (boolean) (optional) show/hide
 	// $0 : (boolean) (return) show title and subtitle ?
 	
-	C_BOOLEAN:C305($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBPercentDisplay
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBPercentDisplay
 	Else 
-		AJUI_GetSet_CPBPercentDisplay($1)
+		AJUI_GetSet_CPBPercentDisplay($param1)
 	End if 
 	
-Function fontColor
+Function fontColor($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -287,15 +271,14 @@ Function fontColor
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current text color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTextFontColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTextFontColor
 	Else 
-		AJUI_GetSet_CPBTextFontColor($1)
+		AJUI_GetSet_CPBTextFontColor($param1)
 	End if 
 	
-Function color
+Function color($param1 : Text) -> $result : Text
 	// Alias for fontColor
 	// ----------------------
 	// Percent
@@ -305,15 +288,14 @@ Function color
 	// $1 : (text) (optional) color
 	// $0 : (text) (return) current text color
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTextFontColor
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTextFontColor
 	Else 
-		AJUI_GetSet_CPBTextFontColor($1)
+		AJUI_GetSet_CPBTextFontColor($param1)
 	End if 
 	
-Function fontName
+Function fontName($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -322,15 +304,14 @@ Function fontName
 	// $1 : (text) (optional) font name
 	// $0 : (text) (return) current font name
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTextFontName
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTextFontName
 	Else 
-		AJUI_GetSet_CPBTextFontName($1)
+		AJUI_GetSet_CPBTextFontName($param1)
 	End if 
 	
-Function fontSize
+Function fontSize($param1 : Integer) -> $result : Integer
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -339,15 +320,14 @@ Function fontSize
 	// $1 : (longint) (optional) font size
 	// $0 : (longint) (return) current font size
 	
-	C_LONGINT:C283($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTextFontSize
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTextFontSize
 	Else 
-		AJUI_GetSet_CPBTextFontSize($1)
+		AJUI_GetSet_CPBTextFontSize($param1)
 	End if 
 	
-Function fontStyle
+Function fontStyle($param1 : Text) -> $result : Text
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -356,15 +336,14 @@ Function fontStyle
 	// $1 : (text) (optional) font style
 	// $0 : (text) (return) current font style
 	
-	C_TEXT:C284($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBTextFontStyle
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBTextFontStyle
 	Else 
-		AJUI_GetSet_CPBTextFontStyle($1)
+		AJUI_GetSet_CPBTextFontStyle($param1)
 	End if 
 	
-Function value
+Function value($param1 : Real) -> $result : Real
 	// ----------------------
 	// Percent
 	// ----------------------
@@ -373,15 +352,14 @@ Function value
 	// $1 : (real) (optional) value between 0 and 100
 	// $0 : (real) (return) current percent value
 	
-	C_REAL:C285($0;$1)
 	
-	If (Count parameters:C259=0)
-		$0:=AJUI_GetSet_CPBPercentValue
+	If (Count parameters=0)
+		$result:=AJUI_GetSet_CPBPercentValue
 	Else 
-		AJUI_GetSet_CPBPercentValue($1)
+		AJUI_GetSet_CPBPercentValue($param1)
 	End if 
 	
-Function draw
+Function draw($param1 : Integer)
 	// ----------------------
 	// Process
 	// ----------------------
@@ -390,15 +368,14 @@ Function draw
 	// $1 : (longint) (optional) form window ref
 	
 	
-	C_LONGINT:C283($1)
 	
-	If (Count parameters:C259=0)
+	If (Count parameters=0)
 		AJUI_LaunchCPBProcess
 	Else 
-		AJUI_LaunchCPBProcess($1)
+		AJUI_LaunchCPBProcess($param1)
 	End if 
 	
-Function barberShop
+Function barberShop($param1 : Integer)
 	// ----------------------
 	// Process
 	// ----------------------
@@ -407,12 +384,11 @@ Function barberShop
 	// $1 : (longint) (optional) form window ref
 	
 	
-	C_LONGINT:C283($1)
 	
-	If (Count parameters:C259=0)
+	If (Count parameters=0)
 		AJUI_LaunchCPBBarberShopProcess
 	Else 
-		AJUI_LaunchCPBBarberShopProcess($1)
+		AJUI_LaunchCPBBarberShopProcess($param1)
 	End if 
 	
 Function abort

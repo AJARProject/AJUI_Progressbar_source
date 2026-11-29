@@ -4,7 +4,7 @@
 //
 // This method will stop the PB process and kill related workers
 
-If (False:C215)
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Gary Criblez
 	// Date and time: 27.05.19, 09:14:58
@@ -16,16 +16,17 @@ If (False:C215)
 	// ----------------------------------------------------
 End if 
 
-C_TEXT:C284($animationWorkerName_t;$instanceName_t)
+var $animationWorkerName_t; $instanceName_t : Text
+var $process_l : Integer
 
-$instanceName_t:=This:C1470.bar.pictureFormObjName
+$instanceName_t:=This.bar.pictureFormObjName
 
 $animationWorkerName_t:="AJUI_PBanimate"+$instanceName_t
 
-AJUI_StorageHandler($instanceName_t;False:C215)
+AJUI_StorageHandler($instanceName_t;False)
 
-$process_l:=Process number:C372($animationWorkerName_t)
-RESUME PROCESS:C320($process_l)
-KILL WORKER:C1390($animationWorkerName_t)
+$process_l:=Process number($animationWorkerName_t)
+RESUME PROCESS($process_l)
+KILL WORKER($animationWorkerName_t)
 
 

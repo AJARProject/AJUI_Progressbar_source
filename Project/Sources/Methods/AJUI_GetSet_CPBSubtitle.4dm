@@ -6,7 +6,9 @@
   //
   // Getter and setter for the label of the subtitle
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 29.05.19, 15:08:13
@@ -18,11 +20,11 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$subtitle_t)
+var $subtitle_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.text.subtitle
+If (Count parameters=0)
+	$result:=This.cpb.text.subtitle
 Else 
-	$subtitle_t:=$1
-	This:C1470.cpb.text.subtitle:=$subtitle_t
+	$subtitle_t:=$param1
+	This.cpb.text.subtitle:=$subtitle_t
 End if 

@@ -1,30 +1,31 @@
 
 
-$evt:=Form event code:C388
+var $evt : Integer
+$evt:=Form event code
 Case of 
 		
-	: ($evt=On Load:K2:1)
+	: ($evt=On Load)
 		
-		Form:C1466.mycpb:=New object:C1471
+		Form.mycpb:=New object
 		
-		Form:C1466.mycpb:=AJUI_CircularProgressBar.new()
-		Form:C1466.mycpb.animated(True:C214)
-		Form:C1466.mycpb.value(50)
-		Form:C1466.mycpb.sizeAuto(False:C215)
+		Form.mycpb:=AJUI_CircularProgressBar.new()
+		Form.mycpb.animated(True)
+		Form.mycpb.value(50)
+		Form.mycpb.sizeAuto(False)
 		
-		Form:C1466.mycpb.name("circularPB_fo")
-		
-		HDI_drawItCircularPB
-		
-	: ($evt=On Data Change:K2:15)
+		Form.mycpb.name("circularPB_fo")
 		
 		HDI_drawItCircularPB
 		
-	: ($evt=On Close Box:K2:21)
+	: ($evt=On Data Change)
+		
+		HDI_drawItCircularPB
+		
+	: ($evt=On Close Box)
 		
 		
-		Form:C1466.mycpb.abort()
-		CANCEL:C270
+		Form.mycpb.abort()
+		CANCEL
 		
 		
 End case 
