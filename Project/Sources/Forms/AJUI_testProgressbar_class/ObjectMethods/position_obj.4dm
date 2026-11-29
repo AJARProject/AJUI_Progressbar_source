@@ -1,3 +1,7 @@
+// Lab: popup arrays handled through a pointer ($ptr->{$ptr->}). The compiler cannot
+// type these through the pointer (warnings 518.5 and 533.3); disabled locally.
+//%W-518.5
+//%W-533.3
 var $self : Pointer
 var $evt : Integer
 $self:=OBJECT Get pointer(Object current)
@@ -22,4 +26,6 @@ Case of
 		Form.progressbar.textPosition($self->{$self->})
 		HDI_setPB_percent
 		
-End case 
+End case
+//%W+533.3
+//%W+518.5
