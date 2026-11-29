@@ -1,0 +1,31 @@
+# Changelog
+
+## 2.2.0 — 4D 21 R4 (29 novembre 2026)
+
+- Migration 4D 21 R4 : `compatibilityVersion` 2140, typage direct ; `C_XXX` remplacés par `var`, `$0`/`$1`… par `#DECLARE` et par les prototypes des fonctions de classe. API publique inchangée.
+- Classes `ProgressBar` et `CircularProgressBar` : les méthodes qui lisent `This` sont appelées avec `Formula(...).call(This)` (contexte de `This` documenté).
+- Build : copie embarquée et corrigée de `AJUI_BuildComponent` (le composant AJUI_Version est retiré) ; version au format `2.2.0+BuildN` ; `Settings/buildApp.4DSettings` propre ; cibles Intel et Apple Silicon.
+- 4D SVG déclaré dans `Project/Sources/dependencies.json`.
+- Lab : formulaire Dashboard, lanceurs `HDI_Dialog_*` et `AJUI_infoLab` réimportés ; nouvelle entrée « Circular ProgressBar Lab (formulas) ».
+- `.gitignore` durci pour un composant 4D.
+
+## 2.1.1 (1er septembre 2020)
+- Même calcul pour la taille automatique et la taille définie par l'utilisateur.
+
+## 2.1.0 (1er septembre 2020)
+- Hauteur et largeur à 0 : la taille de l'objet du formulaire est utilisée.
+
+## 2.0.2 (1er septembre 2020)
+- Plus de worker ni de process inutile quand il n'y a pas d'animation.
+
+## 2.0.1 (22 août 2020)
+- Décalage de la barre à 1 par défaut.
+
+## 2.0.0 (22 août 2020)
+- Fonctions des classes renommées (noms plus génériques) — changement incompatible.
+
+## 1.1.x (2020)
+- 1.1.1 : classes `ProgressBar` et `CircularProgressBar`. 1.1.0 : 4D v18.
+
+## 1.0.x (2019)
+- 1.0.3 : typo « widht » corrigée. 1.0.2 : composant et Lab en v18. 1.0.1 : `autoRadiusSize` à True par défaut.

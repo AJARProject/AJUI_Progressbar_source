@@ -1,7 +1,73 @@
-# AJUI_Progressbar_source
+# AJUI ProgressBar
 
-Sources of the [AJUI_Progressbar](https://github.com/AJARProject/AJUI_Progressbar) component.
+Composant 4D d'AJAR SA qui dessine en SVG, dans un objet image du formulaire, une barre de progression linéaire (`ProgressBar`) ou circulaire (`CircularProgressBar`) : valeur en pourcentage, titre et texte, couleurs, bordures, rayon, animation de la valeur et mode « barber-shop » (progression indéterminée).
 
-This component will not be actively maintained. Feel free to do a [Pull request](https://github.com/AJARProject/AJUI_Progressbar_source/pulls) if you have some changes to share.
+Sources du composant [AJUI_Progressbar](https://github.com/AJARProject/AJUI_Progressbar). Documentation d'origine : [ajarproject.github.io/AJUI_Progressbar](https://ajarproject.github.io/AJUI_Progressbar/) et `Documentation/Methods`. Ce dépôt n'est pas maintenu activement ; une correction peut être proposée par [pull request](https://github.com/AJARProject/AJUI_Progressbar_source/pulls).
 
-The documentation can be found [here](https://ajarproject.github.io/AJUI_Progressbar/).
+**4D 21 R4**, mode projet, `compatibilityVersion` 2140, typage direct. Version **2.2.0** : `AJUI_ProgressBar_Info` renvoie `AJUI ProgressBar (v21 R4) : 2.2.0+BuildN`. Licence MIT (`LICENSE`).
+
+Cette version a été réalisée avec l'aide de Cursor et de Grok Bot. Détail de la migration, risques et tests : [MIGRATION-21R4.md](MIGRATION-21R4.md). Historique : [CHANGELOG.md](CHANGELOG.md).
+
+## Installation
+
+**Depuis GitHub (compilé).** Dans le `Project/Sources/dependencies.json` de l'hôte :
+
+```json
+{
+	"dependencies": {
+		"AJUI_ProgressBar": {
+			"github": "AJARProject/AJUI_Progressbar_source",
+			"version": "^2.2.0"
+		}
+	}
+}
+```
+
+**Interprété.** Ouvrir `Project/AJUI_ProgressBar.4DProject` avec 4D 21 R4, ou déclarer le dossier du dépôt comme dépendance locale (`"AJUI_ProgressBar": {}` et son chemin dans `environment4d.json`). Un hôte compilé ne charge pas un composant interprété.
+
+**4D SVG** est déclaré dans `Project/Sources/dependencies.json` (`4d/4D-SVG`) : les méthodes de dessin utilisent `SVG_New`, `SVG_New_rect`, etc. Le gestionnaire de dépendances de 4D l'installe automatiquement.
+
+## Utilisation
+
+```4d
+// Barre linéaire (classe)
+Form.progressbar:=AJUI_ProgressBar.new()
+Form.progressbar.name("pb_picture")  // objet image du formulaire
+Form.progressbar.animated(True)
+Form.progressbar.value(50)
+Form.progressbar.draw()
+
+// Barre circulaire (classe)
+Form.circular:=AJUI_CircularProgressBar.new()
+Form.circular.name("cpb_picture")
+Form.circular.value(75)
+Form.circular.draw()
+
+// Même chose avec l'objet à formules
+$pb:=New AJUI_ProgressBar
+$pb.PBPictFormObjName("pb_picture")
+$pb.PBPercentValue(50)
+$pb.LaunchProgressBar()
+```
+
+Chaque fonction est à la fois getter (sans paramètre) et setter (un paramètre). `abort()` (ou `StopPBProcess()` / `StopCPBProcess()`) arrête l'animation ; à appeler sur `On Close Box`.
+
+## Lab
+
+Le menu Fichier du projet ouvre les formulaires de test : ProgressBar (classe), Circular ProgressBar (classe et formules), Dashboard et Multi Barbershop.
+
+## Générer le composant
+
+`AJUI_PB_buildComponent` appelle la copie embarquée de `AJUI_BuildComponent` : elle incrémente `+BuildN` dans `AJUI_ProgressBar_Info`, puis lance `BUILD APPLICATION` sur `Settings/buildApp.4DSettings`. Le composant AJUI_Version n'est plus nécessaire.
+
+---
+
+# AJUI ProgressBar (English)
+
+4D component by AJAR SA that draws, as SVG in a form picture object, a linear (`ProgressBar`) or circular (`CircularProgressBar`) progress bar: percent value, title and text, colors, borders, radius, value animation and "barber-shop" mode (indeterminate progress).
+
+Sources of the [AJUI_Progressbar](https://github.com/AJARProject/AJUI_Progressbar) component. Original documentation: [ajarproject.github.io/AJUI_Progressbar](https://ajarproject.github.io/AJUI_Progressbar/) and `Documentation/Methods`. This repository is not actively maintained; fixes can be proposed with a [pull request](https://github.com/AJARProject/AJUI_Progressbar_source/pulls).
+
+**4D 21 R4**, project mode, `compatibilityVersion` 2140, direct typing. Version **2.2.0**: `AJUI_ProgressBar_Info` returns `AJUI ProgressBar (v21 R4) : 2.2.0+BuildN`. MIT licence.
+
+Install from GitHub with the `dependencies.json` entry above (`"AJUI_ProgressBar": {"github": "AJARProject/AJUI_Progressbar_source", "version": "^2.2.0"}`). 4D SVG is declared as a dependency of the component. Migration notes (in French): [MIGRATION-21R4.md](MIGRATION-21R4.md); history: [CHANGELOG.md](CHANGELOG.md).
