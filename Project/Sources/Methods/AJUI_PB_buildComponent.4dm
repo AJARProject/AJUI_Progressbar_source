@@ -4,7 +4,6 @@
   //
   // This method generates a version of the component
 
-var $pos : Integer
 If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
@@ -18,12 +17,6 @@ If (False)
 	  // ----------------------------------------------------
 End if 
 
-ARRAY TEXT($_list_components;0)
-
-COMPONENT LIST($_list_components)
-
-$pos:=Find in array($_list_components;"AJUI_Version")
-
-If ($pos>0)
-	EXECUTE METHOD("AJUI_BuildComponent";*;"AJUI_ProgressBar_Info")
-End if 
+// 4D 21 R4: AJUI_BuildComponent is embedded in this project (private copy),
+// the AJUI_Version component is no longer needed.
+AJUI_BuildComponent("AJUI_ProgressBar_Info")

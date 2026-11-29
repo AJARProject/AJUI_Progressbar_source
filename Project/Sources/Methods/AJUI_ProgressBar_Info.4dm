@@ -21,6 +21,8 @@ End if
 
 var $version_t : Text
 
-$version_t:="2.1.1-Build32"  // Tue, 01 Sep 2020 09:13:40 GMT
+// Format kept for AJUI_BuildComponent: "x.y.z+BuildN"  // <RFC 1123 date> GMT
+// (each build increments N and rewrites the date).
+$version_t:="2.2.0+Build32"  // Sun, 29 Nov 2026 19:00:00 GMT
 
-$result:="AJUI ProgressBar : "+$version_t
+$result:="AJUI ProgressBar (v21 R4) : "+$version_t

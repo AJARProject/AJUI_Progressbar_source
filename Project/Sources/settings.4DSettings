@@ -4,7 +4,7 @@
 			<options/>
 		</deployment>
 		<compiler>
-			<options symbol_file="true"/>
+			<options compilation_path="3" symbol_file="true" target="all"/>
 		</compiler>
 		<general startup_environnement="1"/>
 		<server>
