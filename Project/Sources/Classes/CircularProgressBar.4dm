@@ -1,3 +1,9 @@
+// 4D 21 R4: the AJUI_GetSet_* / AJUI_Launch* / AJUI_*StopProcess methods read This.
+// They are called with Formula(<method>).call(This {; value}) so that This is the
+// instance (documented in FunctionClass .call()), instead of relying on This
+// being inherited by a project method called directly from a class function
+// (not a documented This context). Same methods as the formula API (New AJUI_*).
+
 Class constructor
 	
 	AJUI_CPB_Init(This)
@@ -14,9 +20,9 @@ Function radius($param1 : Integer) -> $result : Integer
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBRadius
+		$result:=Formula(AJUI_GetSet_CPBRadius).call(This)
 	Else 
-		AJUI_GetSet_CPBRadius($param1)
+		Formula(AJUI_GetSet_CPBRadius).call(This; $param1)
 	End if 
 	
 Function sizeAuto($param1 : Boolean) -> $result : Boolean
@@ -30,9 +36,9 @@ Function sizeAuto($param1 : Boolean) -> $result : Boolean
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBRadiusAutoSize
+		$result:=Formula(AJUI_GetSet_CPBRadiusAutoSize).call(This)
 	Else 
-		AJUI_GetSet_CPBRadiusAutoSize($param1)
+		Formula(AJUI_GetSet_CPBRadiusAutoSize).call(This; $param1)
 	End if 
 	
 Function backgroundColor($param1 : Text) -> $result : Text
@@ -46,9 +52,9 @@ Function backgroundColor($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBackgroundColor
+		$result:=Formula(AJUI_GetSet_CPBBackgroundColor).call(This)
 	Else 
-		AJUI_GetSet_CPBBackgroundColor($param1)
+		Formula(AJUI_GetSet_CPBBackgroundColor).call(This; $param1)
 	End if 
 	
 Function bgColor($param1 : Text) -> $result : Text
@@ -63,9 +69,9 @@ Function bgColor($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBackgroundColor
+		$result:=Formula(AJUI_GetSet_CPBBackgroundColor).call(This)
 	Else 
-		AJUI_GetSet_CPBBackgroundColor($param1)
+		Formula(AJUI_GetSet_CPBBackgroundColor).call(This; $param1)
 	End if 
 	
 Function fillColor($param1 : Text) -> $result : Text
@@ -79,9 +85,9 @@ Function fillColor($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBackgroundFillCo
+		$result:=Formula(AJUI_GetSet_CPBBackgroundFillCo).call(This)
 	Else 
-		AJUI_GetSet_CPBBackgroundFillCo($param1)
+		Formula(AJUI_GetSet_CPBBackgroundFillCo).call(This; $param1)
 	End if 
 	
 	
@@ -96,9 +102,9 @@ Function backgroundWidth($param1 : Integer) -> $result : Integer
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBackgroundWidth
+		$result:=Formula(AJUI_GetSet_CPBBackgroundWidth).call(This)
 	Else 
-		AJUI_GetSet_CPBBackgroundWidth($param1)
+		Formula(AJUI_GetSet_CPBBackgroundWidth).call(This; $param1)
 	End if 
 	
 Function bgWidth($param1 : Integer) -> $result : Integer
@@ -113,9 +119,9 @@ Function bgWidth($param1 : Integer) -> $result : Integer
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBackgroundWidth
+		$result:=Formula(AJUI_GetSet_CPBBackgroundWidth).call(This)
 	Else 
-		AJUI_GetSet_CPBBackgroundWidth($param1)
+		Formula(AJUI_GetSet_CPBBackgroundWidth).call(This; $param1)
 	End if 
 	
 Function title($param1 : Text) -> $result : Text
@@ -129,9 +135,9 @@ Function title($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTitle
+		$result:=Formula(AJUI_GetSet_CPBTitle).call(This)
 	Else 
-		AJUI_GetSet_CPBTitle($param1)
+		Formula(AJUI_GetSet_CPBTitle).call(This; $param1)
 	End if 
 	
 Function subtitle($param1 : Text) -> $result : Text
@@ -145,9 +151,9 @@ Function subtitle($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBSubtitle
+		$result:=Formula(AJUI_GetSet_CPBSubtitle).call(This)
 	Else 
-		AJUI_GetSet_CPBSubtitle($param1)
+		Formula(AJUI_GetSet_CPBSubtitle).call(This; $param1)
 	End if 
 	
 Function barColor($param1 : Text) -> $result : Text
@@ -161,9 +167,9 @@ Function barColor($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBarColor
+		$result:=Formula(AJUI_GetSet_CPBBarColor).call(This)
 	Else 
-		AJUI_GetSet_CPBBarColor($param1)
+		Formula(AJUI_GetSet_CPBBarColor).call(This; $param1)
 	End if 
 	
 Function lineCap($param1 : Text) -> $result : Text
@@ -177,9 +183,9 @@ Function lineCap($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBarLinecap
+		$result:=Formula(AJUI_GetSet_CPBBarLinecap).call(This)
 	Else 
-		AJUI_GetSet_CPBBarLinecap($param1)
+		Formula(AJUI_GetSet_CPBBarLinecap).call(This; $param1)
 	End if 
 	
 Function barSpeed($param1 : Real) -> $result : Real
@@ -193,9 +199,9 @@ Function barSpeed($param1 : Real) -> $result : Real
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBarSpeed
+		$result:=Formula(AJUI_GetSet_CPBBarSpeed).call(This)
 	Else 
-		AJUI_GetSet_CPBBarSpeed($param1)
+		Formula(AJUI_GetSet_CPBBarSpeed).call(This; $param1)
 	End if 
 	
 Function width($param1 : Integer) -> $result : Integer
@@ -209,9 +215,9 @@ Function width($param1 : Integer) -> $result : Integer
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBBarWidth
+		$result:=Formula(AJUI_GetSet_CPBBarWidth).call(This)
 	Else 
-		AJUI_GetSet_CPBBarWidth($param1)
+		Formula(AJUI_GetSet_CPBBarWidth).call(This; $param1)
 	End if 
 	
 Function name($param1 : Text) -> $result : Text
@@ -225,9 +231,9 @@ Function name($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBPictFormObjName
+		$result:=Formula(AJUI_GetSet_CPBPictFormObjName).call(This)
 	Else 
-		AJUI_GetSet_CPBPictFormObjName($param1)
+		Formula(AJUI_GetSet_CPBPictFormObjName).call(This; $param1)
 	End if 
 	
 Function animated($param1 : Boolean) -> $result : Boolean
@@ -241,9 +247,9 @@ Function animated($param1 : Boolean) -> $result : Boolean
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBAnimation
+		$result:=Formula(AJUI_GetSet_CPBAnimation).call(This)
 	Else 
-		AJUI_GetSet_CPBAnimation($param1)
+		Formula(AJUI_GetSet_CPBAnimation).call(This; $param1)
 	End if 
 	
 Function showText($param1 : Boolean) -> $result : Boolean
@@ -257,9 +263,9 @@ Function showText($param1 : Boolean) -> $result : Boolean
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBPercentDisplay
+		$result:=Formula(AJUI_GetSet_CPBPercentDisplay).call(This)
 	Else 
-		AJUI_GetSet_CPBPercentDisplay($param1)
+		Formula(AJUI_GetSet_CPBPercentDisplay).call(This; $param1)
 	End if 
 	
 Function fontColor($param1 : Text) -> $result : Text
@@ -273,9 +279,9 @@ Function fontColor($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTextFontColor
+		$result:=Formula(AJUI_GetSet_CPBTextFontColor).call(This)
 	Else 
-		AJUI_GetSet_CPBTextFontColor($param1)
+		Formula(AJUI_GetSet_CPBTextFontColor).call(This; $param1)
 	End if 
 	
 Function color($param1 : Text) -> $result : Text
@@ -290,9 +296,9 @@ Function color($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTextFontColor
+		$result:=Formula(AJUI_GetSet_CPBTextFontColor).call(This)
 	Else 
-		AJUI_GetSet_CPBTextFontColor($param1)
+		Formula(AJUI_GetSet_CPBTextFontColor).call(This; $param1)
 	End if 
 	
 Function fontName($param1 : Text) -> $result : Text
@@ -306,9 +312,9 @@ Function fontName($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTextFontName
+		$result:=Formula(AJUI_GetSet_CPBTextFontName).call(This)
 	Else 
-		AJUI_GetSet_CPBTextFontName($param1)
+		Formula(AJUI_GetSet_CPBTextFontName).call(This; $param1)
 	End if 
 	
 Function fontSize($param1 : Integer) -> $result : Integer
@@ -322,9 +328,9 @@ Function fontSize($param1 : Integer) -> $result : Integer
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTextFontSize
+		$result:=Formula(AJUI_GetSet_CPBTextFontSize).call(This)
 	Else 
-		AJUI_GetSet_CPBTextFontSize($param1)
+		Formula(AJUI_GetSet_CPBTextFontSize).call(This; $param1)
 	End if 
 	
 Function fontStyle($param1 : Text) -> $result : Text
@@ -338,9 +344,9 @@ Function fontStyle($param1 : Text) -> $result : Text
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBTextFontStyle
+		$result:=Formula(AJUI_GetSet_CPBTextFontStyle).call(This)
 	Else 
-		AJUI_GetSet_CPBTextFontStyle($param1)
+		Formula(AJUI_GetSet_CPBTextFontStyle).call(This; $param1)
 	End if 
 	
 Function value($param1 : Real) -> $result : Real
@@ -354,9 +360,9 @@ Function value($param1 : Real) -> $result : Real
 	
 	
 	If (Count parameters=0)
-		$result:=AJUI_GetSet_CPBPercentValue
+		$result:=Formula(AJUI_GetSet_CPBPercentValue).call(This)
 	Else 
-		AJUI_GetSet_CPBPercentValue($param1)
+		Formula(AJUI_GetSet_CPBPercentValue).call(This; $param1)
 	End if 
 	
 Function draw($param1 : Integer)
@@ -370,9 +376,9 @@ Function draw($param1 : Integer)
 	
 	
 	If (Count parameters=0)
-		AJUI_LaunchCPBProcess
+		Formula(AJUI_LaunchCPBProcess).call(This)
 	Else 
-		AJUI_LaunchCPBProcess($param1)
+		Formula(AJUI_LaunchCPBProcess).call(This; $param1)
 	End if 
 	
 Function barberShop($param1 : Integer)
@@ -386,9 +392,9 @@ Function barberShop($param1 : Integer)
 	
 	
 	If (Count parameters=0)
-		AJUI_LaunchCPBBarberShopProcess
+		Formula(AJUI_LaunchCPBBarberShopProcess).call(This)
 	Else 
-		AJUI_LaunchCPBBarberShopProcess($param1)
+		Formula(AJUI_LaunchCPBBarberShopProcess).call(This; $param1)
 	End if 
 	
 Function abort
@@ -397,4 +403,4 @@ Function abort
 	// ----------------------
 	// This method will stop the CPB process and kill related workers
 	
-	AJUI_CPBStopProcess
+	Formula(AJUI_CPBStopProcess).call(This)
