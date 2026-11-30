@@ -1,17 +1,79 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <!--
   4D 21 R4 component build settings for AJUI_ProgressBar.
-  Location: Settings/buildApp.4DSettings (next to the Project folder).
   AJUI_BuildComponent passes this path to BUILD APPLICATION.
+  Full key set as written by the 4D 21 R4 Build Application dialog.
+  BUILD APPLICATION needs up-to-date compiled code (or a licence that lets it
+  compile): with outdated code it returned OK=0 with no error and no
+  BuildApp.log.xml. Compile right before building, see docs/BUILD.md.
+  Destination: <project folder>/AJUI_ProgressBar_Build/ (ignored by .gitignore).
+  Ad hoc signature only, no licence, no certificate.
   https://developer.4d.com/docs/Desktop/building
-  No licence path, no plug-in or component exclusion list.
 -->
 <Preferences4D>
-	<BuildApp>
-		<BuildCompiled>False</BuildCompiled>
-		<IncludeAssociatedFolders>True</IncludeAssociatedFolders>
-		<BuildComponent>True</BuildComponent>
-		<BuildApplicationName>AJUI_ProgressBar</BuildApplicationName>
-		<BuildMacDestFolder>::AJUI_ProgressBar_Build:</BuildMacDestFolder>
-	</BuildApp>
+  <BuildApp>
+    <BuildCompiled>False</BuildCompiled>
+    <IncludeAssociatedFolders>True</IncludeAssociatedFolders>
+    <BuildComponent>True</BuildComponent>
+    <BuildApplicationSerialized>False</BuildApplicationSerialized>
+    <BuildApplicationLight>False</BuildApplicationLight>
+    <SourcesFiles>
+      <RuntimeVL>
+        <RuntimeVLIncludeIt>True</RuntimeVLIncludeIt>
+      </RuntimeVL>
+      <CS>
+        <ServerIncludeIt>False</ServerIncludeIt>
+        <ClientMacIncludeIt>False</ClientMacIncludeIt>
+        <ClientWinIncludeIt>False</ClientWinIncludeIt>
+      </CS>
+    </SourcesFiles>
+    <BuildApplicationName>AJUI_ProgressBar</BuildApplicationName>
+    <BuildMacDestFolder>:AJUI_ProgressBar_Build:</BuildMacDestFolder>
+    <BuildWinDestFolder>.\AJUI_ProgressBar_Build\</BuildWinDestFolder>
+    <CS>
+      <BuildServerApplication>False</BuildServerApplication>
+      <BuildCSUpgradeable>False</BuildCSUpgradeable>
+      <CurrentVers>1</CurrentVers>
+      <HardLink></HardLink>
+      <LastDataPathLookup>ByAppName</LastDataPathLookup>
+      <AllowMacSiliconClient>False</AllowMacSiliconClient>
+      <CompiledDatabaseFolder/>
+      <MacCompiledDatabaseToWinIncludeIt>False</MacCompiledDatabaseToWinIncludeIt>
+      <MacCompiledDatabaseToWin></MacCompiledDatabaseToWin>
+      <ServerEmbedsProjectDirectoryFile>False</ServerEmbedsProjectDirectoryFile>
+    </CS>
+    <ArrayExcludedPluginName>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedPluginName>
+    <ArrayExcludedPluginID>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedPluginID>
+    <ArrayExcludedComponentName>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedComponentName>
+    <Licenses>
+      <ArrayLicenseMac>
+        <ItemsCount>0</ItemsCount>
+      </ArrayLicenseMac>
+      <AutomaticLicenseIntegration>False</AutomaticLicenseIntegration>
+      <EvaluationMode>False</EvaluationMode>
+    </Licenses>
+    <RuntimeVL>
+      <LastDataPathLookup>ByAppName</LastDataPathLookup>
+    </RuntimeVL>
+    <SignApplication>
+      <MacSignature>False</MacSignature>
+      <MacCertificate></MacCertificate>
+      <AdHocSign>True</AdHocSign>
+    </SignApplication>
+    <ArrayExcludedModuleName>
+      <ItemsCount>0</ItemsCount>
+    </ArrayExcludedModuleName>
+    <Versioning>
+      <Common>
+        <CommonVersion>2.2.0</CommonVersion>
+        <CommonCopyright>© AJAR SA 2019-2026</CommonCopyright>
+      </Common>
+    </Versioning>
+  </BuildApp>
 </Preferences4D>

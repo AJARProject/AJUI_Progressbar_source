@@ -18,7 +18,7 @@
 
 #DECLARE($method : Text)
 
-var $projectMethodPath_t; $code_t; $previousReleaseNumber_t; $buildRelease_t0; $buildRelease_t; $releaseNumber_t; $path_t : Text
+var $projectMethodPath_t; $code_t; $originalCode_t; $logPath_t; $previousReleaseNumber_t; $buildRelease_t0; $buildRelease_t; $releaseNumber_t; $path_t : Text
 var $positionStart_l; $positionEnd_l; $positionStartNumber_l; $lengthNumber_l; $buildRelease_l : Integer
 
 If (Length($method)=0)
@@ -28,6 +28,7 @@ End if
 
 $projectMethodPath_t:=METHOD Get path(Path project method; $method; *)
 METHOD GET CODE($projectMethodPath_t; $code_t; *)
+$originalCode_t:=$code_t  // restored if the build fails
 
 If ((Position("+Build"; $code_t)>0) & (Position("GMT\r"; $code_t)>0))
 	$positionStart_l:=Position("$version_t:="; $code_t)
@@ -53,11 +54,26 @@ End if
 
 If (Application type=4D Remote mode)
 	ALERT("AJUI_BuildComponent: BUILD APPLICATION is not available in remote mode.")
+	If ($code_t#$originalCode_t)
+		METHOD SET CODE($projectMethodPath_t; $originalCode_t; *)
+	End if 
 Else 
 	$path_t:=Get 4D folder(Database folder; *)+"Settings"+Folder separator+"buildApp.4DSettings"
-	BUILD APPLICATION($path_t)
+	$logPath_t:=Get 4D folder(Logs folder; *)+"BuildApp.log.xml"
+	OK:=0
+	Try
+		BUILD APPLICATION($path_t)
+	Catch
+		OK:=0
+	End try 
 	If (OK=1)
 		ALERT("Build OK")
+	Else 
+		// the version number is only kept after a successful build
+		If ($code_t#$originalCode_t)
+			METHOD SET CODE($projectMethodPath_t; $originalCode_t; *)
+		End if 
+		ALERT("Build failed (OK=0), version unchanged.\rSettings: "+$path_t+"\rLog: "+$logPath_t+"\rErrors: "+JSON Stringify(Last errors))
 	End if 
 End if 
 
