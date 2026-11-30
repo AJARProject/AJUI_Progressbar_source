@@ -17,9 +17,13 @@ Case of
 			OBJECT SET TITLE($self->;"Launch BarberShop")
 			OBJECT SET RGB COLORS($self->;0x00FF;Background color none)
 			Form.mycpb.abort()
+			HDI_CPBRestoreText
 		Else 
 			OBJECT SET TITLE($self->;"Stop BarberShop")
 			OBJECT SET RGB COLORS($self->;0x00FF0000;Background color none)
+			If (Form.cpbTextBeforeBarberShop=Null)
+				Form.cpbTextBeforeBarberShop:=New object("title"; Form.mycpb.title(); "subtitle"; Form.mycpb.subtitle())
+			End if 
 			Form.mycpb.title("Please")
 			Form.mycpb.subtitle("Wait")
 			Form.mycpb.barberShop()

@@ -1,6 +1,7 @@
 
 var $self : Pointer
 Form.mycpb.abort()
+HDI_CPBRestoreText
 Form.mycpb.value(0)
 
 $self:=OBJECT Get pointer(Object named;"runBarbershop_cb")

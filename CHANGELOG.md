@@ -9,6 +9,7 @@
 - Lab : formulaire Dashboard, lanceurs `HDI_Dialog_*` et `AJUI_infoLab` réimportés ; nouvelle entrée « Circular ProgressBar Lab (formulas) ».
 - `.gitignore` durci pour un composant 4D.
 - Correctif (bug de 2.1.0) : en taille automatique (width/height à 0), le texte en position top ou bottom n'est plus coupé.
+- Lab Circular (classe et formules) : après Launch BarberShop, Launch CPB et Stop remettent le titre et le sous-titre d'avant (« $value_l » / « % ») au lieu de laisser « Please » / « Wait » ; le pourcentage s'affiche de nouveau.
 - Lab : appels de fonctions inexistantes corrigés (`PBBarSpeed` → `barSpeed`, `CPBFontStyle` → `fontStyle`, `draw()` / `LaunchCircularProgressBar()`), contrôlés par `tools/check_lab_calls.py`.
 
 ## 2.1.1 (1er septembre 2020)
