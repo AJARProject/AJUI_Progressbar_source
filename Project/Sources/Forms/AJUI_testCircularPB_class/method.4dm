@@ -15,11 +15,11 @@ Case of
 		
 		Form.mycpb.name("circularPB_fo")
 		
-		HDI_drawItCircularPB
+		HDI_drawItCPB_class
 		
 	: ($evt=On Data Change)
 		
-		HDI_drawItCircularPB
+		HDI_drawItCPB_class
 		
 	: ($evt=On Close Box)
 		

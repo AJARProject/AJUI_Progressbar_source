@@ -20,12 +20,12 @@ Case of
 		$self->:=2
 		
 	: ($evt=On Data Change)
-		Form.mycpb.CPBFontStyle($self->{$self->})
-		HDI_drawItCircularPB 
+		Form.mycpb.fontStyle($self->{$self->})
+		HDI_drawItCPB_class 
 		
 	: ($evt=On Clicked)
-		Form.mycpb.CPBFontStyle($self->{$self->})
-		HDI_drawItCircularPB 
+		Form.mycpb.fontStyle($self->{$self->})
+		HDI_drawItCPB_class 
 		
 End case
 //%W+533.3

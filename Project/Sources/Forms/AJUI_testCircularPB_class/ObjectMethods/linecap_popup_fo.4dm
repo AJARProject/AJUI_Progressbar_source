@@ -13,7 +13,7 @@ Case of
 		
 	: ($evt=On Data Change)
 		Form.mycpb.lineCap($linecap_popup_fo_ptr->{$linecap_popup_fo_ptr->})
-		HDI_drawItCircularPB
+		HDI_drawItCPB_class
 End case
 //%W+533.3
 //%W+518.5

@@ -5,10 +5,10 @@ $evt:=Form event code
 Case of 
 	: ($evt=On Clicked)
 		If (Form.progressbar.bar.speed<=0)
-			Form.progressbar.PBBarSpeed(1)
+			Form.progressbar.barSpeed(1)
 		End if 
 		
 		If (Form.progressbar.bar.speed>10)
-			Form.progressbar.PBBarSpeed(10)
+			Form.progressbar.barSpeed(10)
 		End if 
 End case 

@@ -3,6 +3,6 @@ $evt:=Form event code
 
 Case of 
 	: ($evt=On Clicked)
-		HDI_drawItCircularPB
+		HDI_drawItCPB_class
 		
 End case 
