@@ -69,7 +69,20 @@ $pbContainerX_l:=$instance_obj.svgArea.positionX
 $pbContainerY_l:=$instance_obj.svgArea.positionY
 
 If (Not($textPosition_t="middle") & ($displayPercent_b))
-	$heightSVG_l:=$heightSVG_l+($fontsize_l*1.25)
+	// Room for the text above (top) or below (bottom) the bar.
+	// Auto size (width and height = 0): the SVG must keep the size of the picture object,
+	// which is not resized after the draw; the text room is taken from the bar height.
+	// Before 2.2.0 the SVG grew by the text height and the "truncated centered" picture
+	// object cut half of the text (top) or of the text and bar (bottom).
+	// User-defined size: the SVG grows and AJUI_ResizePictObjAfterDraw resizes the object.
+	If ($autoResize)
+		$pbContainerHeight_l:=$pbContainerHeight_l-($fontsize_l*1.25)
+		If ($pbContainerHeight_l<1)
+			$pbContainerHeight_l:=1
+		End if 
+	Else 
+		$heightSVG_l:=$heightSVG_l+($fontsize_l*1.25)
+	End if 
 	If ($textPosition_t="top")
 		$pbContainerY_l:=$pbContainerY_l+($fontsize_l*1.25)
 	End if 

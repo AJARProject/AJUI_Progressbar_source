@@ -8,6 +8,8 @@
 - 4D SVG déclaré dans `Project/Sources/dependencies.json`.
 - Lab : formulaire Dashboard, lanceurs `HDI_Dialog_*` et `AJUI_infoLab` réimportés ; nouvelle entrée « Circular ProgressBar Lab (formulas) ».
 - `.gitignore` durci pour un composant 4D.
+- Correctif (bug de 2.1.0) : en taille automatique (width/height à 0), le texte en position top ou bottom n'est plus coupé.
+- Lab : appels de fonctions inexistantes corrigés (`PBBarSpeed` → `barSpeed`, `CPBFontStyle` → `fontStyle`, `draw()` / `LaunchCircularProgressBar()`), contrôlés par `tools/check_lab_calls.py`.
 
 ## 2.1.1 (1er septembre 2020)
 - Même calcul pour la taille automatique et la taille définie par l'utilisateur.
