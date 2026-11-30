@@ -8,23 +8,19 @@
 // The percent animation runs in a process created by New process, not in a
 // worker: KILL WORKER cannot stop it. Each new draw and each Stop starts a new
 // generation; the animation loop stops as soon as its generation is no longer
-// the current one.
+// the current one (see AJUI_AnimationStep).
 
 #DECLARE($processName_t : Text; $next_b : Boolean) -> $token_l : Integer
 
-If (Storage.barbershop.animation=Null)
-	Use (Storage.barbershop)
-		If (Storage.barbershop.animation=Null)
-			Storage.barbershop.animation:=New shared object
-		End if 
-	End use 
-End if 
+var $state_obj : Object
+
+$state_obj:=AJUI_AnimationState($processName_t)
 
 If ($next_b)
-	Use (Storage.barbershop.animation)
-		Storage.barbershop.animation[$processName_t]:=Num(Storage.barbershop.animation[$processName_t])+1
-		$token_l:=Storage.barbershop.animation[$processName_t]
+	Use ($state_obj)
+		$state_obj.token:=$state_obj.token+1
+		$token_l:=$state_obj.token
 	End use 
 Else 
-	$token_l:=Num(Storage.barbershop.animation[$processName_t])
+	$token_l:=$state_obj.token
 End if 

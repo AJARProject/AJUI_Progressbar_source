@@ -43,7 +43,7 @@ $token_l:=$instance_obj.cpb.msc.animationToken
 
 If ($previousPercent_r>$percent_r)
 	For ($i;$previousPercent_r;$percent_r;-1)
-		If (AJUI_AnimationToken($processName_t)#$token_l)
+		If (Not(AJUI_AnimationStep($processName_t; $token_l; $i)))
 			break  // Stop or a newer draw
 		End if 
 		$instance_obj.cpb.percent.value.current:=$i
@@ -54,7 +54,7 @@ If ($previousPercent_r>$percent_r)
 	End for 
 Else 
 	For ($i;$previousPercent_r;$percent_r;1)
-		If (AJUI_AnimationToken($processName_t)#$token_l)
+		If (Not(AJUI_AnimationStep($processName_t; $token_l; $i)))
 			break  // Stop or a newer draw
 		End if 
 		$instance_obj.cpb.percent.value.current:=$i
@@ -64,7 +64,7 @@ Else
 End if 
 
 // to make sure that the bar is completely drawn
-If (AJUI_AnimationToken($processName_t)=$token_l)
+If (AJUI_AnimationStep($processName_t; $token_l; $percent_r))
 	$instance_obj.cpb.percent.value.current:=$percent_r
 	AJUI_CPBdraw($instance_obj)
 End if 
