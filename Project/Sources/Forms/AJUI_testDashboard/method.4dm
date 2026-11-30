@@ -6,7 +6,7 @@ Case of
 		
 		Form.mypb1:=New object
 		Form.mypb1:=New AJUI_ProgressBar 
-		Form.mypb1.PBAreaHeight(20)
+		Form.mypb1.PBAreaHeight(30)
 		Form.mypb1.PBAreaWidth(400)
 		Form.mypb1.PBPercentValue(0)
 		Form.mypb1.PBTitle("Step 0/3")

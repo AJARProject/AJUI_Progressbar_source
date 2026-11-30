@@ -52,6 +52,8 @@ $pb.LaunchProgressBar()
 
 Chaque fonction est à la fois getter (sans paramètre) et setter (un paramètre). `abort()` (ou `StopPBProcess()` / `StopCPBProcess()`) arrête l'animation ; à appeler sur `On Close Box`.
 
+**Taille du texte de la barre linéaire.** En position `middle` (par défaut), la taille du texte vaut `Round(hauteur de la barre / 1.25)` et `fontSize()` est ignorée : le texte suit la hauteur de la barre (hauteur de la barre = hauteur de la zone − 10 − 2 × `barOffset`, par exemple 30 → 18 → 14 pt). `fontSize()` ne s'applique qu'en positions `top` et `bottom`.
+
 ## Lab
 
 Le menu Fichier du projet ouvre les formulaires de test : ProgressBar (classe), Circular ProgressBar (classe et formules), Dashboard et Multi Barbershop.
@@ -71,3 +73,5 @@ Sources of the [AJUI_Progressbar](https://github.com/AJARProject/AJUI_Progressba
 **4D 21 R4**, project mode, `compatibilityVersion` 2140, direct typing. Version **2.2.0**: `AJUI_ProgressBar_Info` returns `AJUI ProgressBar (v21 R4) : 2.2.0+BuildN`. MIT licence.
 
 Install from GitHub with the `dependencies.json` entry above (`"AJUI_ProgressBar": {"github": "AJARProject/AJUI_Progressbar_source", "version": "^2.2.0"}`). 4D SVG is declared as a dependency of the component. Migration notes (in French): [MIGRATION-21R4.md](MIGRATION-21R4.md); history: [CHANGELOG.md](CHANGELOG.md).
+
+**Linear bar text size.** With the `middle` text position (default), the text size is `Round(bar height / 1.25)` and `fontSize()` is ignored: the text follows the bar height (bar height = area height − 10 − 2 × `barOffset`, e.g. 30 → 18 → 14 pt). `fontSize()` only applies to the `top` and `bottom` positions.
