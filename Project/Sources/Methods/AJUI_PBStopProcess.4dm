@@ -16,17 +16,19 @@ If (False)
 	// ----------------------------------------------------
 End if 
 
-var $animationWorkerName_t; $instanceName_t : Text
+var $animationProcessName_t; $instanceName_t : Text
 var $process_l : Integer
 
 $instanceName_t:=This.bar.pictureFormObjName
 
-$animationWorkerName_t:="AJUI_PBanimate"+$instanceName_t
+$animationProcessName_t:=AJUI_AnimationProcessName("PB"; $instanceName_t)
 
-AJUI_StorageHandler($instanceName_t;False)
+AJUI_StorageHandler($instanceName_t; False)  // stops the barbershop loop
+AJUI_AnimationToken($animationProcessName_t; True)  // stops the percent animation
 
-$process_l:=Process number($animationWorkerName_t)
-RESUME PROCESS($process_l)
-KILL WORKER($animationWorkerName_t)
-
-
+// wake the process up if it is in DELAY PROCESS, so it stops right away
+// (it was created by New process: KILL WORKER does not apply to it)
+$process_l:=Process number($animationProcessName_t)
+If ($process_l>0)
+	RESUME PROCESS($process_l)
+End if 

@@ -28,11 +28,14 @@ var $ref : Integer
 
 $instance_obj:=$param1
 $barbershop_b:=$instance_obj.bar.isBarbershop
-$animationProcessName_t:="$AJUI_PBanimate"+$instance_obj.bar.pictureFormObjName
+$animationProcessName_t:=AJUI_AnimationProcessName("PB"; $instance_obj.bar.pictureFormObjName)
 
 If ($barbershop_b)
 	$ref:=New process("AJUI_PBdraw";0;$animationProcessName_t;$instance_obj)
 Else 
+	// a new draw replaces any animation still running for this instance
+	$instance_obj.msc.animationProcessName:=$animationProcessName_t
+	$instance_obj.msc.animationToken:=AJUI_AnimationToken($animationProcessName_t; True)
 	
 	If ($instance_obj.percent.animated)
 		$ref:=New process("AJUI_PBanimationHandler";0;$animationProcessName_t;$instance_obj)

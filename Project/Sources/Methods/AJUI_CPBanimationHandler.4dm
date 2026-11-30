@@ -21,7 +21,8 @@ End if
 
 var $instance_obj : Object
 var $speed_r; $delay_r; $percent_r; $previousPercent_r : Real
-var $workerName_t : Text
+var $processName_t : Text
+var $token_l : Integer
 var $i : Integer
 
 $instance_obj:=$param1
@@ -37,8 +38,14 @@ Else
 End if 
 
 
+$processName_t:=$instance_obj.cpb.msc.animationProcessName
+$token_l:=$instance_obj.cpb.msc.animationToken
+
 If ($previousPercent_r>$percent_r)
 	For ($i;$previousPercent_r;$percent_r;-1)
+		If (AJUI_AnimationToken($processName_t)#$token_l)
+			break  // Stop or a newer draw
+		End if 
 		$instance_obj.cpb.percent.value.current:=$i
 		
 		
@@ -47,6 +54,9 @@ If ($previousPercent_r>$percent_r)
 	End for 
 Else 
 	For ($i;$previousPercent_r;$percent_r;1)
+		If (AJUI_AnimationToken($processName_t)#$token_l)
+			break  // Stop or a newer draw
+		End if 
 		$instance_obj.cpb.percent.value.current:=$i
 		AJUI_CPBdraw($instance_obj)
 		DELAY PROCESS(Current process;$delay_r)
@@ -54,5 +64,7 @@ Else
 End if 
 
 // to make sure that the bar is completely drawn
-$instance_obj.cpb.percent.value.current:=$percent_r
-AJUI_CPBdraw($instance_obj)
+If (AJUI_AnimationToken($processName_t)=$token_l)
+	$instance_obj.cpb.percent.value.current:=$percent_r
+	AJUI_CPBdraw($instance_obj)
+End if 
