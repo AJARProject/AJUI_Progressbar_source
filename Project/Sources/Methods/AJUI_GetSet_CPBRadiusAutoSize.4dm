@@ -6,7 +6,9 @@
   //
   // Getter and setter to activate/inactivate the calculation of the radius based on the form object size
 
-If (False:C215)
+#DECLARE($param1 : Boolean) -> $result : Boolean
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 21.06.19, 13:52:23
@@ -19,11 +21,11 @@ If (False:C215)
 End if 
 
 
-C_BOOLEAN:C305($0;$1;$autoSize)
+var $autoSize : Boolean
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.autoRadiusSize
+If (Count parameters=0)
+	$result:=This.cpb.autoRadiusSize
 Else 
-	$autoSize:=$1
-	This:C1470.cpb.autoRadiusSize:=$autoSize
+	$autoSize:=$param1
+	This.cpb.autoRadiusSize:=$autoSize
 End if 

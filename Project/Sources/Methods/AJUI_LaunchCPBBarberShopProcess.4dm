@@ -5,7 +5,9 @@
   //
   // Launcher method to draw the circular Barbershop
 
-If (False:C215)
+#DECLARE($param1 : Integer)
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 29.05.19, 09:34:18
@@ -17,22 +19,22 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($1;$windowRef_l)
-C_TEXT:C284($instanceName_t;$processName_t)
+var $windowRef_l; $newprocess : Integer
+var $instanceName_t; $processName_t : Text
 
-$instanceName_t:=This:C1470.cpb.bar.pictureFormObjName
+$instanceName_t:=This.cpb.bar.pictureFormObjName
 
-If (Count parameters:C259=1)
-	This:C1470.cpb.msc.windowRef:=$1
+If (Count parameters=1)
+	This.cpb.msc.windowRef:=$param1
 Else 
-	This:C1470.cpb.msc.windowRef:=Current form window:C827
+	This.cpb.msc.windowRef:=Current form window
 End if 
 
-If (Not:C34(This:C1470.cpb.bar.isBarbershop))
-	This:C1470.cpb.bar.isBarbershop:=True:C214
+If (Not(This.cpb.bar.isBarbershop))
+	This.cpb.bar.isBarbershop:=True
 End if 
 
-AJUI_StorageHandler ($instanceName_t;True:C214)
+AJUI_StorageHandler ($instanceName_t;True)
 
 $processName_t:="AJUI_CProgressBarProcess"+$instanceName_t
-$newprocess:=New process:C317("AJUI_CPBProcessHandler";0;$processName_t;This:C1470;*)
+$newprocess:=New process("AJUI_CPBProcessHandler";0;$processName_t;This;*)

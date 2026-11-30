@@ -6,7 +6,9 @@
   //
   // Getter and Setter of the percent value for the bar
 
-If (False:C215)
+#DECLARE($param1 : Real) -> $result : Real
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 28.05.19, 14:26:53
@@ -18,13 +20,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_REAL:C285($0;$1;$percentValue_r)
+var $percentValue_r : Real
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.percent.value.current
+If (Count parameters=0)
+	$result:=This.cpb.percent.value.current
 Else 
-	$percentValue_r:=$1
+	$percentValue_r:=$param1
 	If ($percentValue_r>=0) & ($percentValue_r<=100)
-		This:C1470.cpb.percent.value.current:=$percentValue_r
+		This.cpb.percent.value.current:=$percentValue_r
 	End if 
 End if 

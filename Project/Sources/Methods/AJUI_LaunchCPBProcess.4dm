@@ -5,7 +5,9 @@
 //
 // Launcher method to draw the circular progressbar
 
-If (False:C215)
+#DECLARE($param1 : Integer)
+
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Gary Criblez
 	// Date and time: 28.05.19, 15:17:06
@@ -17,22 +19,22 @@ If (False:C215)
 	// ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($1;$windowRef_l)
-C_TEXT:C284($instanceName_t;$processName_t)
+var $windowRef_l : Integer
+var $instanceName_t; $processName_t : Text
 
-$instanceName_t:=This:C1470.cpb.bar.pictureFormObjName
+$instanceName_t:=This.cpb.bar.pictureFormObjName
 
-If (Count parameters:C259=1)
-	This:C1470.cpb.msc.windowRef:=$1
+If (Count parameters=1)
+	This.cpb.msc.windowRef:=$param1
 Else 
-	This:C1470.cpb.msc.windowRef:=Current form window:C827
+	This.cpb.msc.windowRef:=Current form window
 End if 
 
 
-If (This:C1470.cpb.bar.isBarbershop)
-	This:C1470.cpb.bar.isBarbershop:=False:C215
+If (This.cpb.bar.isBarbershop)
+	This.cpb.bar.isBarbershop:=False
 End if 
 
-AJUI_StorageHandler($instanceName_t;False:C215)
-AJUI_CPBProcessHandler(This:C1470)
-This:C1470.cpb.percent.value.previous:=This:C1470.cpb.percent.value.current
+AJUI_StorageHandler($instanceName_t;False)
+AJUI_CPBProcessHandler(This)
+This.cpb.percent.value.previous:=This.cpb.percent.value.current

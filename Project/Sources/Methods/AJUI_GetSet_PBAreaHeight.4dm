@@ -6,7 +6,9 @@
   //
   // Getter and setter for the height of the progressbar
 
-If (False:C215)
+#DECLARE($param1 : Integer) -> $result : Integer
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 27.04.19, 08:10:08
@@ -19,13 +21,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($0;$1;$height_l)
+var $height_l : Integer
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.progressArea.height
+If (Count parameters=0)
+	$result:=This.progressArea.height
 Else 
-	$height_l:=$1
+	$height_l:=$param1
 	If ($height_l>=0)
-		This:C1470.progressArea.height:=$height_l
+		This.progressArea.height:=$height_l
 	End if 
 End if 

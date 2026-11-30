@@ -30,6 +30,10 @@
 					"method": "HDI_Dialog_TestCPB"
 				},
 				{
+					"title": "HDI Circular ProgressBar Lab (formulas)",
+					"method": "HDI_Dialog_TestCPBFormulas"
+				},
+				{
 					"title": "HDI Dashboard",
 					"method": "HDI_Dialog_Dashboard"
 				},

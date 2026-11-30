@@ -4,7 +4,7 @@
   //
   // This method will stop the CPB process and kill related workers
 
-If (False:C215)
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 27.05.19, 09:14:58
@@ -16,17 +16,19 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($animationWorkerName_t;$instanceName_T)
+var $animationProcessName_t; $instanceName_T : Text
+var $process_l : Integer
 
-$instanceName_T:=This:C1470.cpb.bar.pictureFormObjName
+$instanceName_T:=This.cpb.bar.pictureFormObjName
 
-$animationWorkerName_t:="AJUI_CPBanimate"+$instanceName_T
+$animationProcessName_t:=AJUI_AnimationProcessName("CPB"; $instanceName_T)
 
+AJUI_StorageHandler($instanceName_T; False)  // stops the barbershop loop
+AJUI_AnimationToken($animationProcessName_t; True)  // stops the percent animation
 
-AJUI_StorageHandler ($instanceName_T;False:C215)
-
-$process_l:=Process number:C372($animationWorkerName_t)
-RESUME PROCESS:C320($process_l)
-KILL WORKER:C1390($animationWorkerName_t)
-
-
+// wake the process up if it is in DELAY PROCESS, so it stops right away
+// (it was created by New process: KILL WORKER does not apply to it)
+$process_l:=Process number($animationProcessName_t)
+If ($process_l>0)
+	RESUME PROCESS($process_l)
+End if 

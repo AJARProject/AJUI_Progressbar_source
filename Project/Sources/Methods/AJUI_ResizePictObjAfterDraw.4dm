@@ -6,7 +6,9 @@
   //
   // This method resize the picture form object
 
-If (False:C215)
+#DECLARE($param1 : Text; $param2 : Picture)
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 27.05.19, 10:21:24
@@ -18,22 +20,21 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($1;$pictObjectName_t)
-C_PICTURE:C286($2;$pict)
+var $pictObjectName_t : Text
+var $pict : Picture
+var $pictHeight_l; $pictWidth_l; $top_l; $left_l; $right_l; $bottom_l : Integer
 
-C_LONGINT:C283($pictHeight_l;$pictWidth_l)
-C_LONGINT:C283($top_l;$left_l;$right_l;$bottom_l)
 
-$pictObjectName_t:=$1
-$pict:=$2
+$pictObjectName_t:=$param1
+$pict:=$param2
 
-PICTURE PROPERTIES:C457($pict;$pictWidth_l;$pictHeight_l)
+PICTURE PROPERTIES($pict;$pictWidth_l;$pictHeight_l)
 
-OBJECT GET COORDINATES:C663(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
+OBJECT GET COORDINATES(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
 
   //resizing
 $right_l:=$left_l+$pictWidth_l
 $bottom_l:=$top_l+$pictHeight_l
 
-OBJECT SET COORDINATES:C1248(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
+OBJECT SET COORDINATES(*;$pictObjectName_t;$left_l;$top_l;$right_l;$bottom_l)
 

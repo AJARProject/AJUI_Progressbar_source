@@ -7,7 +7,9 @@
   //
   // short_description
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Integer
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 23.05.19, 09:23:53
@@ -20,19 +22,18 @@ If (False:C215)
 End if 
 
 
-C_TEXT:C284($1;$fontAlignement)
-C_LONGINT:C283($0)
-$fontAlignement:=$1
+var $fontAlignement : Text
+$fontAlignement:=$param1
 
 Case of 
 	: ($fontAlignement="Align left")
-		$0:=2
+		$result:=2
 	: ($fontAlignement="Center")
-		$0:=3
+		$result:=3
 	: ($fontAlignement="Align right")
-		$0:=4
+		$result:=4
 	: ($fontAlignement="Justify")
-		$0:=5
+		$result:=5
 	Else 
-		$0:=2
+		$result:=2
 End case 

@@ -6,7 +6,9 @@
   //
   // Getter and setter for the font color
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 07.06.19, 11:04:37
@@ -18,15 +20,15 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$FontColor_t)
+var $FontColor_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.percent.font.color
+If (Count parameters=0)
+	$result:=This.percent.font.color
 Else 
-	$FontColor_t:=$1
+	$FontColor_t:=$param1
 	If ($FontColor_t#"")
-		This:C1470.percent.font.color:=$FontColor_t
+		This.percent.font.color:=$FontColor_t
 	Else 
-		This:C1470.percent.font.color:="none"
+		This.percent.font.color:="none"
 	End if 
 End if 

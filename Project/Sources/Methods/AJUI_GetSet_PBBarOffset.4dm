@@ -6,7 +6,9 @@
   //
   // Getter and setter for the offset of the bar
 
-If (False:C215)
+#DECLARE($param1 : Real) -> $result : Real
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 13:54:26
@@ -18,13 +20,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_REAL:C285($0;$1;$offset_l)
+var $offset_l : Real
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.bar.offset
+If (Count parameters=0)
+	$result:=This.bar.offset
 Else 
-	$offset_l:=$1
+	$offset_l:=$param1
 	If ($offset_l>=0)
-		This:C1470.bar.offset:=$offset_l
+		This.bar.offset:=$offset_l
 	End if 
 End if 

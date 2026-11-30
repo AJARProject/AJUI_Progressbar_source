@@ -7,7 +7,9 @@
   //
   // short_description
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Integer
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 23.05.19, 09:24:05
@@ -20,21 +22,20 @@ If (False:C215)
 End if 
 
 
-C_TEXT:C284($1;$fontStyle)
-C_LONGINT:C283($0)
-$fontStyle:=$1
+var $fontStyle : Text
+$fontStyle:=$param1
 
 Case of 
 	: ($fontStyle="")
-		$0:=0
+		$result:=0
 	: ($fontStyle="Bold")
-		$0:=1
+		$result:=1
 	: ($fontStyle="Italic")
-		$0:=2
+		$result:=2
 	: ($fontStyle="Underline")
-		$0:=4
+		$result:=4
 	: ($fontStyle="Strikethrough")
-		$0:=8
+		$result:=8
 	Else 
-		$0:=0
+		$result:=0
 End case 

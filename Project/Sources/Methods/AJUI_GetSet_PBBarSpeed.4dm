@@ -6,7 +6,9 @@
   //
   // Getter and setter for the speed of the animations
 
-If (False:C215)
+#DECLARE($param1 : Real) -> $result : Real
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 14:51:21
@@ -19,14 +21,14 @@ If (False:C215)
 End if 
 
 
-C_REAL:C285($0;$1;$barSpeed_r)
+var $barSpeed_r : Real
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.bar.speed
+If (Count parameters=0)
+	$result:=This.bar.speed
 Else 
-	$barSpeed_r:=$1
+	$barSpeed_r:=$param1
 	If ($barSpeed_r>0) & ($barSpeed_r<=10)
-		This:C1470.bar.speed:=$barSpeed_r
+		This.bar.speed:=$barSpeed_r
 	End if 
 End if 
 

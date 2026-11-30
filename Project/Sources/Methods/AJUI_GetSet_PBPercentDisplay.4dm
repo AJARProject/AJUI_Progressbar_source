@@ -6,7 +6,9 @@
   //
   // Getter and setter to show/hide the the title 
 
-If (False:C215)
+#DECLARE($param1 : Boolean) -> $result : Boolean
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 14:04:10
@@ -18,11 +20,11 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_BOOLEAN:C305($0;$1;$displayPercent_b)
+var $displayPercent_b : Boolean
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.percent.display
+If (Count parameters=0)
+	$result:=This.percent.display
 Else 
-	$displayPercent_b:=$1
-	This:C1470.percent.display:=$displayPercent_b
+	$displayPercent_b:=$param1
+	This.percent.display:=$displayPercent_b
 End if 

@@ -4,7 +4,9 @@
   // color : (text) E.g. "red:80""
   // result : (object) return : color (test), opacity (longint)
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $return : Object
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 09.05.19, 08:53:15
@@ -17,13 +19,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($1;$color_t)
-C_OBJECT:C1216($0;$result)
-C_COLLECTION:C1488($col)
-$color_t:=$1
-$result:=New object:C1471
+var $color_t : Text
+var $result : Object
+var $col : Collection
+$color_t:=$param1
+$result:=New object
 
-$col:=Split string:C1554($color_t;":")
+$col:=Split string($color_t;":")
 
 If ($col.count()=2)
 	$result.color:=$col[0]
@@ -32,4 +34,4 @@ Else
 	$result.color:=$col[0]
 End if 
 
-$0:=$result
+$return:=$result

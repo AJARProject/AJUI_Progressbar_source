@@ -6,7 +6,9 @@
   //
   // Getter and setter for the title label
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 03.06.19, 16:02:56
@@ -18,11 +20,11 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$title_t)
+var $title_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.text.title
+If (Count parameters=0)
+	$result:=This.text.title
 Else 
-	$title_t:=$1
-	This:C1470.text.title:=$title_t
+	$title_t:=$param1
+	This.text.title:=$title_t
 End if 

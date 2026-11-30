@@ -6,7 +6,9 @@
   //
   // Getter and setter for the window background color
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 13:46:32
@@ -18,15 +20,15 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$PBWindowColor_t)
+var $PBWindowColor_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.svgArea.windowBGColor
+If (Count parameters=0)
+	$result:=This.svgArea.windowBGColor
 Else 
-	$PBWindowColor_t:=$1
+	$PBWindowColor_t:=$param1
 	If ($PBWindowColor_t#"")
-		This:C1470.svgArea.windowBGColor:=$PBWindowColor_t
+		This.svgArea.windowBGColor:=$PBWindowColor_t
 	Else 
-		This:C1470.svgArea.windowBGColor:="none"
+		This.svgArea.windowBGColor:="none"
 	End if 
 End if 

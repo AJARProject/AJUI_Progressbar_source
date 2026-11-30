@@ -5,7 +5,9 @@
   //
   // This method launch the draw of the SVG and handle the barbershop process
 
-If (False:C215)
+#DECLARE($param1 : Object)
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 28.05.19, 15:10:06
@@ -17,13 +19,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_OBJECT:C1216($1;$instance_obj)
-C_REAL:C285($speed_r;$delay_r)
-C_LONGINT:C283($winTargetRef_l)
-C_BOOLEAN:C305($run_barberShop_b;$barberShop_b)
-C_TEXT:C284($direction_t)
+var $instance_obj : Object
+var $speed_r; $delay_r : Real
+var $winTargetRef_l : Integer
+var $run_barberShop_b; $barberShop_b : Boolean
+var $direction_t : Text
 
-$instance_obj:=$1
+$instance_obj:=$param1
 
 $speed_r:=$instance_obj.cpb.bar.speed
 $delay_r:=$speed_r*1
@@ -57,11 +59,11 @@ If ($barberShop_b)
 		End if 
 		
 		
-		CALL FORM:C1391($winTargetRef_l;"AJUI_CPBdrawSVG";$instance_obj)
-		DELAY PROCESS:C323(Current process:C322;$delay_r)
+		CALL FORM($winTargetRef_l;"AJUI_CPBdrawSVG";$instance_obj)
+		DELAY PROCESS(Current process;$delay_r)
 		$run_barberShop_b:=AJUI_StorageHandler ($instance_obj.cpb.bar.pictureFormObjName)  // flag to stop the barbershop
 		
 	End while 
 Else 
-	CALL FORM:C1391($winTargetRef_l;"AJUI_CPBdrawSVG";$instance_obj)
+	CALL FORM($winTargetRef_l;"AJUI_CPBdrawSVG";$instance_obj)
 End if 

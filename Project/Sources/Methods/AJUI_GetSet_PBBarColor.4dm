@@ -6,7 +6,9 @@
   //
   // Getter and setter for the bar color
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 13:50:54
@@ -18,15 +20,15 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$barColor_t)
+var $barColor_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.bar.color
+If (Count parameters=0)
+	$result:=This.bar.color
 Else 
-	$barColor_t:=$1
+	$barColor_t:=$param1
 	If ($barColor_t#"")
-		This:C1470.bar.color:=$barColor_t
+		This.bar.color:=$barColor_t
 	Else 
-		This:C1470.bar.color:="none"
+		This.bar.color:="none"
 	End if 
 End if 

@@ -6,7 +6,9 @@
   //
   // Getter and setter for the background color of the progress area
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Maurice Inzirillo
 	  // Date and time: 27.04.19, 08:15:23
@@ -21,15 +23,15 @@ End if
 
 
 
-C_TEXT:C284($0;$1;$PBBGColor_t)
+var $PBBGColor_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.progressArea.backgroundColor
+If (Count parameters=0)
+	$result:=This.progressArea.backgroundColor
 Else 
-	$PBBGColor_t:=$1
+	$PBBGColor_t:=$param1
 	If ($PBBGColor_t#"")
-		This:C1470.progressArea.backgroundColor:=$PBBGColor_t
+		This.progressArea.backgroundColor:=$PBBGColor_t
 	Else 
-		This:C1470.progressArea.backgroundColor:="none"
+		This.progressArea.backgroundColor:="none"
 	End if 
 End if 

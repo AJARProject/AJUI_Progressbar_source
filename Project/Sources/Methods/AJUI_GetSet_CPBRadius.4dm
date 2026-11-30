@@ -6,7 +6,9 @@
   //
   // Getter and setter for the size of the radius of the CPB
 
-If (False:C215)
+#DECLARE($param1 : Integer) -> $result : Integer
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 28.05.19, 13:42:17
@@ -18,13 +20,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($0;$1;$radius_l)
+var $radius_l : Integer
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.cpb.radius
+If (Count parameters=0)
+	$result:=This.cpb.radius
 Else 
-	$radius_l:=$1
+	$radius_l:=$param1
 	If ($radius_l>=0)
-		This:C1470.cpb.radius:=$radius_l
+		This.cpb.radius:=$radius_l
 	End if 
 End if 

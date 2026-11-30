@@ -5,7 +5,9 @@
 //
 // Launcher method to draw the progressbar
 
-If (False:C215)
+#DECLARE($param1 : Integer)
+
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Gary Criblez
 	// Date and time: 27.05.19, 09:10:13
@@ -17,22 +19,22 @@ If (False:C215)
 	// ----------------------------------------------------
 End if 
 
-C_LONGINT:C283($1;$windowRef_l)
-C_TEXT:C284($instanceName_t;$processName_t)
+var $windowRef_l : Integer
+var $instanceName_t; $processName_t : Text
 
-$instanceName_t:=This:C1470.bar.pictureFormObjName
+$instanceName_t:=This.bar.pictureFormObjName
 
-If (Count parameters:C259=1)
-	This:C1470.msc.windowRef:=$1
+If (Count parameters=1)
+	This.msc.windowRef:=$param1
 Else 
-	This:C1470.msc.windowRef:=Current form window:C827
+	This.msc.windowRef:=Current form window
 End if 
 
 
-If (This:C1470.bar.isBarbershop)
-	This:C1470.bar.isBarbershop:=False:C215
+If (This.bar.isBarbershop)
+	This.bar.isBarbershop:=False
 End if 
 
-AJUI_StorageHandler($instanceName_t;False:C215)
-AJUI_PBProcessHandler(This:C1470)
-This:C1470.percent.value.previous:=This:C1470.percent.value.current
+AJUI_StorageHandler($instanceName_t;False)
+AJUI_PBProcessHandler(This)
+This.percent.value.previous:=This.percent.value.current

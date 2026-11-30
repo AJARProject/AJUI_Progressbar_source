@@ -6,7 +6,9 @@
   //
   // Getter and setter for the name of the picture form object who receive the svg
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 24.05.19, 13:58:56
@@ -18,13 +20,13 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$pictFormObjName_t)
+var $pictFormObjName_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.bar.pictureFormObjName
+If (Count parameters=0)
+	$result:=This.bar.pictureFormObjName
 Else 
-	$pictFormObjName_t:=$1
-	This:C1470.bar.pictureFormObjName:=$pictFormObjName_t
+	$pictFormObjName_t:=$param1
+	This.bar.pictureFormObjName:=$pictFormObjName_t
 End if 
 
 

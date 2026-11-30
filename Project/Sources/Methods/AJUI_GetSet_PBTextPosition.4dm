@@ -6,7 +6,9 @@
   //
   // Getter and setter for the text position
 
-If (False:C215)
+#DECLARE($param1 : Text) -> $result : Text
+
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 05.06.19, 09:07:46
@@ -18,11 +20,11 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-C_TEXT:C284($0;$1;$position_t)
+var $position_t : Text
 
-If (Count parameters:C259=0)
-	$0:=This:C1470.text.position
+If (Count parameters=0)
+	$result:=This.text.position
 Else 
-	$position_t:=$1
-	This:C1470.text.position:=$position_t
+	$position_t:=$param1
+	This.text.position:=$position_t
 End if 

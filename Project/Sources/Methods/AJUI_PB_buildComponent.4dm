@@ -4,7 +4,7 @@
   //
   // This method generates a version of the component
 
-If (False:C215)
+If (False)
 	  // ----------------------------------------------------
 	  // User name (OS): Gary Criblez
 	  // Date and time: 11.02.19, 15:23:23
@@ -17,12 +17,6 @@ If (False:C215)
 	  // ----------------------------------------------------
 End if 
 
-ARRAY TEXT:C222($_list_components;0)
-
-COMPONENT LIST:C1001($_list_components)
-
-$pos:=Find in array:C230($_list_components;"AJUI_Version")
-
-If ($pos>0)
-	EXECUTE METHOD:C1007("AJUI_BuildComponent";*;"AJUI_ProgressBar_Info")
-End if 
+// 4D 21 R4: AJUI_BuildComponent is embedded in this project (private copy),
+// the AJUI_Version component is no longer needed.
+AJUI_BuildComponent("AJUI_ProgressBar_Info")

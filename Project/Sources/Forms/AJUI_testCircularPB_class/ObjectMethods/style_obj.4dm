@@ -1,24 +1,32 @@
-$self:=OBJECT Get pointer:C1124(Object current:K67:2)
+// Lab: popup arrays handled through a pointer ($ptr->{$ptr->}). The compiler cannot
+// type these through the pointer (warnings 518.5 and 533.3); disabled locally.
+//%W-518.5
+//%W-533.3
+var $self : Pointer
+var $evt : Integer
+$self:=OBJECT Get pointer(Object current)
 
-$evt:=Form event code:C388
+$evt:=Form event code
 Case of 
 		
-	: ($evt=On Load:K2:1)
+	: ($evt=On Load)
 		
-		ARRAY TEXT:C222($self->;0)
-		APPEND TO ARRAY:C911($self->;"none")
-		APPEND TO ARRAY:C911($self->;"Bold")
-		APPEND TO ARRAY:C911($self->;"Italic")
-		APPEND TO ARRAY:C911($self->;"Underline")
-		APPEND TO ARRAY:C911($self->;"Strikethrough")
+		ARRAY TEXT($self->;0)
+		APPEND TO ARRAY($self->;"none")
+		APPEND TO ARRAY($self->;"Bold")
+		APPEND TO ARRAY($self->;"Italic")
+		APPEND TO ARRAY($self->;"Underline")
+		APPEND TO ARRAY($self->;"Strikethrough")
 		$self->:=2
 		
-	: ($evt=On Data Change:K2:15)
-		Form:C1466.mycpb.CPBFontStyle($self->{$self->})
-		HDI_drawItCircularPB 
+	: ($evt=On Data Change)
+		Form.mycpb.fontStyle($self->{$self->})
+		HDI_drawItCPB_class 
 		
-	: ($evt=On Clicked:K2:4)
-		Form:C1466.mycpb.CPBFontStyle($self->{$self->})
-		HDI_drawItCircularPB 
+	: ($evt=On Clicked)
+		Form.mycpb.fontStyle($self->{$self->})
+		HDI_drawItCPB_class 
 		
-End case 
+End case
+//%W+533.3
+//%W+518.5

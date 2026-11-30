@@ -1,14 +1,10 @@
 //%attributes = {"invisible":true}
-//%attributes = {"invisible":true}
-// AJUI_drawItCircularPB ( param1 { ; param2 } ) -> return
+// HDI_drawItCircularPB ( )
 //
-// param1 : (text) description
-// param2 : (text) (optional) description
-// return : (text) (return) return value
-//
-// short_description
+// Lab: redraws Form.mycpb in AJUI_testCircularPB (formula object, New AJUI_CircularProgressBar).
+// The class form AJUI_testCircularPB_class uses HDI_drawItCPB_class (cs.CircularProgressBar.draw()).
 
-If (False:C215)
+If (False)
 	// ----------------------------------------------------
 	// User name (OS): Maurice Inzirillo
 	// Date and time: 23.05.19, 09:22:16
@@ -21,4 +17,4 @@ If (False:C215)
 End if 
 
 
-Form:C1466.mycpb.draw()
+Form.mycpb.LaunchCircularProgressBar()
