@@ -60,6 +60,8 @@ Le menu Fichier du projet ouvre les formulaires de test : ProgressBar (classe), 
 
 ## Générer le composant
 
+Marche complète (prérequis, licence, compilation, build avec ou sans interface, contrôles, Release) : [docs/BUILD.md](docs/BUILD.md).
+
 `AJUI_PB_buildComponent` appelle la copie embarquée de `AJUI_BuildComponent` : elle incrémente `+BuildN` dans `AJUI_ProgressBar_Info`, puis lance `BUILD APPLICATION` sur `Settings/buildApp.4DSettings`. Le composant AJUI_Version n'est plus nécessaire.
 
 ---
@@ -72,6 +74,6 @@ Sources of the [AJUI_Progressbar](https://github.com/AJARProject/AJUI_Progressba
 
 **4D 21 R4**, project mode, `compatibilityVersion` 2140, direct typing. Version **2.2.0**: `AJUI_ProgressBar_Info` returns `AJUI ProgressBar (v21 R4) : 2.2.0+BuildN`. MIT licence.
 
-Install from GitHub with the `dependencies.json` entry above (`"AJUI_ProgressBar": {"github": "AJARProject/AJUI_Progressbar_source", "version": "^2.2.0"}`). 4D SVG is declared as a dependency of the component. Migration notes (in French): [MIGRATION-21R4.md](MIGRATION-21R4.md); history: [CHANGELOG.md](CHANGELOG.md).
+Install from GitHub with the `dependencies.json` entry above (`"AJUI_ProgressBar": {"github": "AJARProject/AJUI_Progressbar_source", "version": "^2.2.0"}`). 4D SVG is declared as a dependency of the component. Migration notes (in French): [MIGRATION-21R4.md](MIGRATION-21R4.md); history: [CHANGELOG.md](CHANGELOG.md); how to build the component: [docs/BUILD.md](docs/BUILD.md) (English summary at the end).
 
 **Linear bar text size.** With the `middle` text position (default), the text size is `Round(bar height / 1.25)` and `fontSize()` is ignored: the text follows the bar height (bar height = area height − 10 − 2 × `barOffset`, e.g. 30 → 18 → 14 pt). `fontSize()` only applies to the `top` and `bottom` positions.

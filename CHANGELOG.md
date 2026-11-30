@@ -4,7 +4,8 @@
 
 - Migration 4D 21 R4 : `compatibilityVersion` 2140, typage direct ; `C_XXX` remplacés par `var`, `$0`/`$1`… par `#DECLARE` et par les prototypes des fonctions de classe. API publique inchangée.
 - Classes `ProgressBar` et `CircularProgressBar` : les méthodes qui lisent `This` sont appelées avec `Formula(...).call(This)` (contexte de `This` documenté).
-- Build : `Settings/buildApp.4DSettings` avec le jeu complet de clés du dialogue 4D 21 R4 (avec 5 clés seulement, `BUILD APPLICATION` renvoyait OK=0 sans erreur ni journal) ; `AJUI_BuildComponent` affiche l'erreur et le chemin du journal en cas d'échec et ne garde le nouveau numéro de build qu'après un build réussi.
+- Docs : `docs/BUILD.md`, construction du composant (licence de compilation, compiler juste avant la build, avec ou sans interface, contrôles du `.4DZ`, signature, test, zip de Release).
+- Build : `Settings/buildApp.4DSettings` avec le jeu complet de clés du dialogue 4D 21 R4 (l'échec OK=0 sans erreur venait du code non compilé ou périmé, pas des clés) ; `AJUI_BuildComponent` affiche l'erreur et le chemin du journal en cas d'échec et ne garde le nouveau numéro de build qu'après un build réussi.
 - Build : copie embarquée et corrigée de `AJUI_BuildComponent` (le composant AJUI_Version est retiré) ; version au format `2.2.0+BuildN` ; `Settings/buildApp.4DSettings` propre ; cibles Intel et Apple Silicon.
 - 4D SVG déclaré dans `Project/Sources/dependencies.json`.
 - Lab : formulaire Dashboard, lanceurs `HDI_Dialog_*` et `AJUI_infoLab` réimportés ; nouvelle entrée « Circular ProgressBar Lab (formulas) ».
